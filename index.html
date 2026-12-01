@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="blueprint-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lee S. Parkinson — Electrical &amp; Electronic Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio of Lee S. Parkinson — BEng Electrical &amp; Electronic Engineering Undergraduate at University of Lancashire, CAD &amp; Prototyping Specialist, and Operations Team Leader." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Google Fonts: Inter (Apple/Google UI), Space Grotesk (Display), JetBrains Mono (CAD Blueprint Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css" />
+
+  <!-- Custom Design System -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Blur Orbs & Precision CAD Blueprint Grid -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-primary"></div>
+    <div class="ambient-orb orb-secondary"></div>
+    <div class="ambient-orb orb-accent"></div>
+    <div class="blueprint-grid"></div>
+    <div class="blueprint-vignette"></div>
+  </div>
+
+  <!-- Top Engineering Telemetry Strip -->
+  <div class="cad-telemetry-bar" role="region" aria-label="Blueprint Metadata">
+    <div class="telemetry-inner">
+      <div class="telemetry-group">
+        <span class="telemetry-tag"><span class="pulse-dot"></span> SYS.ONLINE</span>
+        <span class="telemetry-divider">/</span>
+        <span class="mono-spec">DWG NO: LSP-EEE-2026</span>
+        <span class="telemetry-divider hide-sm">/</span>
+        <span class="mono-spec hide-sm">PROJ: THIRD ANGLE ORTHOGRAPHIC</span>
+      </div>
+      <div class="telemetry-group">
+        <span class="mono-spec hide-md" id="cad-coords">X: 0000  Y: 0000</span>
+        <span class="telemetry-divider hide-md">/</span>
+        <span class="mono-spec">53.7632° N, 2.7044° W · PRESTON, UK</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Frosted-Glass Navigation (Apple Liquid Glass + Google Pill Indicator) -->
+  <header class="site-header" id="top">
+    <nav class="glass-nav" aria-label="Primary Navigation">
+      <a href="#top" class="brand-pill" aria-label="Lee S. Parkinson Home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="8" stroke-dasharray="3 2" />
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">L.S. Parkinson</span>
+          <span class="brand-sub">BEng EEE</span>
+        </span>
+      </a>
+
+      <div class="nav-links" role="menubar">
+        <a href="#overview" class="nav-pill active" data-section="overview" role="menuitem">01. Spec</a>
+        <a href="#projects" class="nav-pill" data-section="projects" role="menuitem">02. Projects</a>
+        <a href="#skills" class="nav-pill" data-section="skills" role="menuitem">03. Systems</a>
+        <a href="#experience" class="nav-pill" data-section="experience" role="menuitem">04. Log</a>
+        <a href="#education" class="nav-pill" data-section="education" role="menuitem">05. Academics</a>
+        <a href="#contact" class="nav-pill" data-section="contact" role="menuitem">06. Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-glass-btn" id="theme-toggle" aria-label="Switch between Dark Blueprint and Light Architectural CAD theme" title="Toggle Blueprint / Vellum Mode">
+          <i data-lucide="sun-moon"></i>
+        </button>
+        <a href="#contact" class="cta-pill magnetic-btn">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span>Open to Work</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         01. HERO / BLUEPRINT SPECIFICATION SHEET
+    ========================================================== -->
+    <section id="overview" class="section hero-section">
+      <div class="container">
+        <div class="blueprint-frame hero-frame">
+          <!-- Corner CAD Crosshairs -->
+          <span class="crosshair ch-tl" aria-hidden="true"></span>
+          <span class="crosshair ch-tr" aria-hidden="true"></span>
+          <span class="crosshair ch-bl" aria-hidden="true"></span>
+          <span class="crosshair ch-br" aria-hidden="true"></span>
+
+          <!-- Dimension Ruler Top -->
+          <div class="dimension-line" aria-hidden="true">
+            <span class="dim-cap">|</span>
+            <span class="dim-rule"></span>
+            <span class="dim-label">SPEC SHEET · REV 2026.4 · SCALE 1:1</span>
+            <span class="dim-rule"></span>
+            <span class="dim-cap">|</span>
+          </div>
+
+          <div class="hero-grid">
+            <!-- Left Column: Typography & Action -->
+            <div class="hero-copy">
+              <div class="badge-row hero-reveal">
+                <span class="m3-chip chip-emerald">
+                  <span class="live-dot"></span>
+                  #OPENTOWORK · Junior / Technical Engineering
+                </span>
+                <span class="m3-chip chip-tonal">
+                  <i data-lucide="cpu"></i>
+                  Univ. of Lancashire · EEE
+                </span>
+              </div>
+
+              <h1 class="hero-title hero-reveal">
+                Engineering precision, <span class="gradient-accent">hands-on</span> diagnostics &amp; operational leadership.
+              </h1>
+
+              <p class="hero-lead hero-reveal">
+                I’m <strong>Lee S. Parkinson</strong> — an <strong>Electrical &amp; Electronic Engineering</strong> undergraduate based in Preston, Lancashire. Bridging parametric SolidWorks CAD, circuit fundamentals, and mechanical fault-finding with high-pressure team leadership.
+              </p>
+
+              <div class="hero-cta-group hero-reveal">
+                <a href="#projects" class="btn-primary magnetic-btn">
+                  <span>Inspect Engineering Projects</span>
+                  <i data-lucide="arrow-down-right"></i>
+                </a>
+                <a href="mailto:leeparkinson@protonmail.com" class="btn-glass magnetic-btn">
+                  <i data-lucide="mail"></i>
+                  <span>leeparkinson@protonmail.com</span>
+                </a>
+              </div>
+
+              <!-- Quick Social & Platform Spec Pills -->
+              <div class="hero-links hero-reveal" aria-label="External Profiles">
+                <a href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer" class="spec-link">
+                  <i data-lucide="github"></i>
+                  <span>github.com/leeprky</span>
+                  <i data-lucide="arrow-up-right" class="ext-arrow"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/leeparkinson04" target="_blank" rel="noopener noreferrer" class="spec-link">
+                  <i data-lucide="linkedin"></i>
+                  <span>in/leeparkinson04</span>
+                  <i data-lucide="arrow-up-right" class="ext-arrow"></i>
+                </a>
+                <a href="tel:+447940212007" class="spec-link">
+                  <i data-lucide="phone"></i>
+                  <span>07940 212007</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Animated Orthographic Schematic & Live Signal Card -->
+            <div class="hero-schematic-wrap hero-reveal">
+              <div class="glass-card schematic-card spotlight-card">
+                <div class="card-header-bar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <span class="mono-label">FIG 1.0 — ELECTROMECHANICAL ASSEMBLY</span>
+                  <span class="chip-mini">CAD / EEE</span>
+                </div>
+
+                <!-- Animated SVG Blueprint Drawing -->
+                <div class="schematic-stage">
+                  <svg id="hero-blueprint-svg" viewBox="0 0 460 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated technical blueprint schematic of a compound gear assembly and electronic circuit">
+                    <!-- Subtle Construction Lines -->
+                    <g class="svg-construction" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 4">
+                      <line x1="20" y1="170" x2="440" y2="170" />
+                      <line x1="230" y1="20" x2="230" y2="320" />
+                      <circle cx="230" cy="170" r="118" />
+                      <rect x="44" y="38" width="372" height="264" rx="8" />
+                    </g>
+
+                    <!-- Circuit Traces (Drawn via GSAP) -->
+                    <g class="svg-traces" stroke="var(--accent-cyan)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="draw-path" d="M56 86 H124 L152 114 H185" />
+                      <path class="draw-path" d="M56 254 H118 L148 224 H185" />
+                      <path class="draw-path" d="M404 86 H336 L308 114 H275" />
+                      <path class="draw-path" d="M404 254 H342 L312 224 H275" />
+                      <path class="draw-path" d="M230 34 V68" />
+                      <path class="draw-path" d="M230 272 V306" />
+                    </g>
+
+                    <!-- Outer Precision Ring & Degree Ticks -->
+                    <circle class="draw-path" cx="230" cy="170" r="96" stroke="var(--accent-blue)" stroke-width="1.75" />
+                    <circle id="hero-rotor-outer" cx="230" cy="170" r="82" stroke="var(--accent-cyan)" stroke-width="2" stroke-dasharray="10 6" />
+                    <circle id="hero-rotor-inner" cx="230" cy="170" r="54" stroke="var(--accent-indigo)" stroke-width="2" stroke-dasharray="18 8" />
+
+                    <!-- Central Orthographic Drive Hub -->
+                    <polygon class="draw-path" points="230,130 265,150 265,190 230,210 195,190 195,150" stroke="var(--text-primary)" stroke-width="1.8" fill="rgba(56, 189, 248, 0.07)" />
+                    <circle cx="230" cy="170" r="16" stroke="var(--accent-cyan)" stroke-width="2" fill="rgba(15, 23, 42, 0.7)" />
+                    <circle cx="230" cy="170" r="5" fill="var(--accent-cyan)" />
+
+                    <!-- Satellite Pinion Gears -->
+                    <g id="hero-pinion-left">
+                      <circle cx="116" cy="170" r="24" stroke="var(--accent-cyan)" stroke-width="1.6" stroke-dasharray="5 3" />
+                      <circle cx="116" cy="170" r="8" stroke="var(--text-secondary)" stroke-width="1.5" />
+                    </g>
+                    <g id="hero-pinion-right">
+                      <circle cx="344" cy="170" r="24" stroke="var(--accent-cyan)" stroke-width="1.6" stroke-dasharray="5 3" />
+                      <circle cx="344" cy="170" r="8" stroke="var(--text-secondary)" stroke-width="1.5" />
+                    </g>
+
+                    <!-- Circuit Nodes -->
+                    <g fill="var(--bg-surface)" stroke="var(--accent-cyan)" stroke-width="2">
+                      <circle cx="56" cy="86" r="4.5" />
+                      <circle cx="56" cy="254" r="4.5" />
+                      <circle cx="404" cy="86" r="4.5" />
+                      <circle cx="404" cy="254" r="4.5" />
+                    </g>
+
+                    <!-- Blueprint Callout Labels -->
+                    <g fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9.5">
+                      <text x="64" y="76">VCC +24V DC</text>
+                      <text x="64" y="272">OBD-II / CAN_H</text>
+                      <text x="322" y="76">RATIO 256:1</text>
+                      <text x="318" y="272">SOLIDWORKS CAD</text>
+                      <text x="190" y="324">Ø 192.00 mm ±0.05</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Live Oscilloscope / Telemetry Footer inside Card -->
+                <div class="schematic-telemetry">
+                  <div class="tele-metric">
+                    <span class="tele-key">DEGREE TRACK</span>
+                    <span class="tele-val">BEng (Hons) EEE</span>
+                  </div>
+                  <div class="tele-metric">
+                    <span class="tele-key">CAD CERT</span>
+                    <span class="tele-val">CSWA In Progress</span>
+                  </div>
+                  <div class="tele-metric">
+                    <span class="tele-key">OS ENV</span>
+                    <span class="tele-val">Arch / NixOS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engineering Key Metrics Bento Strip -->
+          <div class="metrics-strip">
+            <div class="metric-tile glass-panel spotlight-card">
+              <span class="metric-index">SPEC // 01</span>
+              <div class="metric-number"><span class="counter" data-target="256">256</span>:1</div>
+              <p class="metric-caption">Compound gear reduction engineered &amp; prototyped for steep incline torque.</p>
+            </div>
+            <div class="metric-tile glass-panel spotlight-card">
+              <span class="metric-index">SPEC // 02</span>
+              <div class="metric-number">D*D*</div>
+              <p class="metric-caption">Pearson BTEC Level 3 National Diploma in Information Technology distinction grade.</p>
+            </div>
+            <div class="metric-tile glass-panel spotlight-card">
+              <span class="metric-index">SPEC // 03</span>
+              <div class="metric-number"><span class="counter" data-target="600">600</span>+</div>
+              <p class="metric-caption">Guests served per shift leading operations at one of the UK’s busiest venues.</p>
+            </div>
+            <div class="metric-tile glass-panel spotlight-card">
+              <span class="metric-index">SPEC // 04</span>
+              <div class="metric-number">AM·B·BE</div>
+              <p class="metric-caption">Full UK Driving Licence + trailer entitlement &amp; 3.5t commercial fleet experience.</p>
+            </div>
+          </div>
+
+          <!-- CAD Title Block Footer -->
+          <div class="cad-title-block" aria-hidden="true">
+            <div><span>ENGINEER:</span> LEE S. PARKINSON</div>
+            <div><span>DISCIPLINE:</span> ELECTRICAL &amp; ELECTRONIC ENG.</div>
+            <div><span>INSTITUTION:</span> UNIVERSITY OF LANCASHIRE</div>
+            <div><span>STATUS:</span> AVAILABLE FOR JUNIOR ROLES</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02. ENGINEERING PROJECTS & INTERACTIVE GEAR LAB
+    ========================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-code">[ 02 // PROTOTYPES &amp; BUILDS ]</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">Applied Engineering &amp; Software Builds</h2>
+            <p class="section-subtitle">
+              From electromechanical drivetrain prototyping and physical torque testing to modular UI architecture.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Featured Project 01: Motorised Incline-Climbing Tricycle + Interactive Simulator -->
+          <article class="project-blueprint-card glass-card spotlight-card reveal-up">
+            <div class="project-card-grid">
+              <div class="project-info">
+                <div class="project-meta-top">
+                  <span class="m3-chip chip-blue">DRG-01 · ELECTROMECHANICAL PROTOTYPE</span>
+                  <span class="mono-tag">HARDWARE &amp; POWERTRAIN</span>
+                </div>
+
+                <h3 class="project-title">Motorised Incline-Climbing Tricycle</h3>
+                <p class="project-summary">
+                  Designed, wired, and physically prototyped a three-wheeled motorised vehicle engineered specifically to climb steep wooden inclines using a high-torque <strong>256:1 compound gear reduction train</strong>.
+                </p>
+
+                <ul class="engineering-list">
+                  <li>
+                    <i data-lucide="cog"></i>
+                    <span><strong>256:1 Compound Drivetrain:</strong> Multi-stage reduction multiplying low-torque DC motor input into sustained high-traction wheel torque without stalling on steep gradients.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="zap"></i>
+                    <span><strong>Iterative Mechanical &amp; Electrical Testing:</strong> Iterated on chassis weight distribution, wiring layout, torque delivery, and tyre traction through physical disassembly and incline trials.</span>
+                  </li>
+                </ul>
+
+                <div class="tech-pills">
+                  <span>256:1 Compound Gear Train</span>
+                  <span>DC Circuit Wiring</span>
+                  <span>Mechanical Prototyping</span>
+                  <span>Torque &amp; Traction Analysis</span>
+                  <span>CAD Sketches</span>
+                </div>
+              </div>
+
+              <!-- Interactive 256:1 Compound Gear Reduction Lab -->
+              <div class="gear-lab-panel" aria-label="Interactive 256 to 1 Compound Gear Reduction Simulator">
+                <div class="lab-topbar">
+                  <span class="mono-label"><i data-lucide="sliders-horizontal"></i> INTERACTIVE POWERTRAIN LAB</span>
+                  <span class="lab-badge" id="gear-state-badge">4× STAGE (4⁴ = 256:1)</span>
+                </div>
+
+                <div class="gear-svg-stage">
+                  <svg id="gear-sim-svg" viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Grid & Shaft Axis -->
+                    <line x1="24" y1="105" x2="396" y2="105" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="4 4" />
+                    
+                    <!-- Stage 1: Motor Pinion -->
+                    <g id="sim-gear-1" transform="translate(68, 105)">
+                      <circle r="20" stroke="var(--accent-cyan)" stroke-width="2" stroke-dasharray="5 3" fill="rgba(56,189,248,0.08)" />
+                      <line x1="-14" y1="0" x2="14" y2="0" stroke="var(--accent-cyan)" stroke-width="1.5" />
+                      <line x1="0" y1="-14" x2="0" y2="14" stroke="var(--accent-cyan)" stroke-width="1.5" />
+                      <circle r="5" fill="var(--accent-cyan)" />
+                    </g>
+
+                    <!-- Stage 2: Compound Gear -->
+                    <g id="sim-gear-2" transform="translate(148, 105)">
+                      <circle r="44" stroke="var(--accent-blue)" stroke-width="1.8" stroke-dasharray="7 4" fill="rgba(59,130,246,0.06)" />
+                      <circle r="16" stroke="var(--accent-cyan)" stroke-width="1.8" stroke-dasharray="4 3" />
+                      <line x1="-34" y1="0" x2="34" y2="0" stroke="var(--accent-blue)" stroke-opacity="0.6" stroke-width="1.4" />
+                      <line x1="0" y1="-34" x2="0" y2="34" stroke="var(--accent-blue)" stroke-opacity="0.6" stroke-width="1.4" />
+                      <circle r="5" fill="var(--accent-blue)" />
+                    </g>
+
+                    <!-- Stage 3: Compound Gear -->
+                    <g id="sim-gear-3" transform="translate(240, 105)">
+                      <circle r="50" stroke="var(--accent-indigo)" stroke-width="1.8" stroke-dasharray="8 4" fill="rgba(99,102,241,0.06)" />
+                      <circle r="18" stroke="var(--accent-blue)" stroke-width="1.8" stroke-dasharray="4 3" />
+                      <line x1="-40" y1="0" x2="40" y2="0" stroke="var(--accent-indigo)" stroke-opacity="0.6" stroke-width="1.4" />
+                      <line x1="0" y1="-40" x2="0" y2="40" stroke="var(--accent-indigo)" stroke-opacity="0.6" stroke-width="1.4" />
+                      <circle r="5" fill="var(--accent-indigo)" />
+                    </g>
+
+                    <!-- Stage 4: High-Torque Drive Wheel -->
+                    <g id="sim-gear-4" transform="translate(344, 105)">
+                      <circle r="58" stroke="var(--accent-emerald)" stroke-width="2.4" stroke-dasharray="10 4" fill="rgba(52,211,153,0.08)" />
+                      <circle r="38" stroke="var(--accent-emerald)" stroke-opacity="0.45" stroke-width="1.4" />
+                      <line x1="-48" y1="0" x2="48" y2="0" stroke="var(--accent-emerald)" stroke-width="1.8" />
+                      <line x1="0" y1="-48" x2="0" y2="48" stroke="var(--accent-emerald)" stroke-width="1.8" />
+                      <circle r="7" fill="var(--accent-emerald)" />
+                    </g>
+
+                    <!-- Stage Labels -->
+                    <g fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="9">
+                      <text x="42" y="192">INPUT MOTOR</text>
+                      <text x="122" y="192">STAGE 1–2</text>
+                      <text x="216" y="192">STAGE 3</text>
+                      <text x="310" y="192">DRIVE AXLE</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Interactive Controls (Apple Slider + Google Readout Chips) -->
+                <div class="lab-controls">
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <label for="rpm-slider">DC Motor Input Speed</label>
+                      <span class="mono-val" id="rpm-display">6,400 RPM</span>
+                    </div>
+                    <input type="range" id="rpm-slider" min="1200" max="12000" step="200" value="6400" />
+                  </div>
+
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <label for="incline-slider">Wooden Ramp Incline</label>
+                      <span class="mono-val" id="incline-display">32° Steep</span>
+                    </div>
+                    <input type="range" id="incline-slider" min="10" max="45" step="1" value="32" />
+                  </div>
+
+                  <div class="lab-readouts">
+                    <div class="readout-box">
+                      <span class="ro-label">AXLE OUTPUT</span>
+                      <span class="ro-value" id="axle-rpm-output">25.0 RPM</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="ro-label">TORQUE MULT.</span>
+                      <span class="ro-value accent-emerald" id="torque-output">217.6× Eff.</span>
+                    </div>
+                    <div class="readout-box">
+                      <span class="ro-label">CLIMB STATUS</span>
+                      <span class="ro-value accent-cyan" id="climb-status">TRACTION LOCKED</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Custom Discord UI & SCSS Architecture -->
+          <article class="project-blueprint-card glass-card spotlight-card reveal-up">
+            <div class="project-card-grid secondary-grid">
+              <div class="project-info">
+                <div class="project-meta-top">
+                  <span class="m3-chip chip-tonal">DRG-02 · MODULAR FRONTEND ARCHITECTURE</span>
+                  <span class="mono-tag">SCSS &amp; HTML5</span>
+                </div>
+
+                <h3 class="project-title">Custom Discord UI &amp; Modular Theme System</h3>
+                <p class="project-summary">
+                  Designed, developed, and maintained modular UI themes for desktop Discord clients using SCSS and HTML — completely overhauling layouts, colour tokens, frosted-glass layers, and component styling.
+                </p>
+
+                <ul class="engineering-list">
+                  <li>
+                    <i data-lucide="layers"></i>
+                    <span><strong>Component Architecture &amp; Specificity Resolution:</strong> Engineered maintainable SCSS partials and token hierarchies to resolve complex CSS specificity conflicts across rapid upstream client updates.</span>
+                  </li>
+                  <li>
+                    <i data-lucide="git-branch"></i>
+                    <span><strong>Version Control &amp; Community Iteration:</strong> Managed Git repository structure, semantic releases, and active user feedback loops for long-term theme compatibility.</span>
+                  </li>
+                </ul>
+
+                <div class="tech-pills">
+                  <span>SCSS / Sass Modules</span>
+                  <span>HTML5 DOM Inspection</span>
+                  <span>Design Tokens</span>
+                  <span>Git Version Control</span>
+                  <span>Community Maintenance</span>
+                </div>
+              </div>
+
+              <!-- Visual SCSS Token & UI Architecture Preview -->
+              <div class="code-blueprint-preview" aria-hidden="true">
+                <div class="code-window-bar">
+                  <div class="window-dots"><span></span><span></span><span></span></div>
+                  <span class="mono-label">_glass-surface.scss · MODULAR TOKENS</span>
+                </div>
+                <pre class="scss-snippet"><code><span class="c-comment">// Modular Frosted UI Surface Architecture</span>
+<span class="c-kw">$surface-blur</span>: <span class="c-num">24px</span>;
+<span class="c-kw">$blueprint-accent</span>: <span class="c-str">#38bdf8</span>;
+
+<span class="c-sel">@mixin liquid-panel</span>(<span class="c-var">$elevation</span>: <span class="c-num">1</span>) {
+  background: <span class="c-fn">rgba</span>(<span class="c-num">12</span>, <span class="c-num">20</span>, <span class="c-num">38</span>, <span class="c-num">0.68</span>);
+  backdrop-filter: <span class="c-fn">blur</span>(<span class="c-kw">$surface-blur</span>) <span class="c-fn">saturate</span>(<span class="c-num">180%</span>);
+  border: <span class="c-num">1px</span> solid <span class="c-fn">rgba</span>(<span class="c-num">255</span>, <span class="c-num">255</span>, <span class="c-num">255</span>, <span class="c-num">0.12</span>);
+  border-radius: <span class="c-num">16px</span> * <span class="c-var">$elevation</span>;
+}</code></pre>
+                <div class="token-swatches">
+                  <div class="swatch"><span class="sw-dot sw-1"></span><code>--bg-glass</code></div>
+                  <div class="swatch"><span class="sw-dot sw-2"></span><code>--blueprint-cyan</code></div>
+                  <div class="swatch"><span class="sw-dot sw-3"></span><code>--m3-royal</code></div>
+                  <div class="swatch"><span class="sw-dot sw-4"></span><code>--signal-ok</code></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03. TECHNICAL SYSTEMS & SKILLS MATRIX (BENTO ARCHITECTURE)
+    ========================================================== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-code">[ 03 // CAPABILITY MATRIX ]</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">Technical Stack &amp; Operational Competencies</h2>
+            <p class="section-subtitle">
+              Combining CAD modelling, automotive OBD-II diagnostics, and Linux systems with high-volume team coordination.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-skills-grid">
+          <!-- Pillar 1: Leadership & Operations (Expert) -->
+          <div class="bento-card glass-card spotlight-card reveal-up">
+            <div class="bento-top">
+              <div class="bento-icon icon-emerald"><i data-lucide="users"></i></div>
+              <div class="proficiency-pill level-expert">LEVEL: EXPERT</div>
+            </div>
+            <h3 class="bento-title">Leadership &amp; Operations</h3>
+            <p class="bento-desc">Proven front-line coordination at one of the UK’s highest-volume hospitality venues and flagship theme park attractions.</p>
+            <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-width="95%"></div></div>
+            <ul class="bento-specs">
+              <li>Shift coordination, staff training &amp; break scheduling in peak high-volume environments</li>
+              <li>Customer complaint resolution, associate error rectification &amp; CQSMA / Challenge 25 compliance</li>
+              <li>Pre-opening ride safety inspections, emergency response &amp; clear team communication</li>
+            </ul>
+          </div>
+
+          <!-- Pillar 2: Engineering & CAD (Competent) -->
+          <div class="bento-card glass-card spotlight-card reveal-up">
+            <div class="bento-top">
+              <div class="bento-icon icon-cyan"><i data-lucide="compass"></i></div>
+              <div class="proficiency-pill level-competent">LEVEL: COMPETENT</div>
+            </div>
+            <h3 class="bento-title">Engineering, CAD &amp; Diagnostics</h3>
+            <p class="bento-desc">Parametric 3D design paired with hands-on mechanical servicing and electronic vehicle fault diagnostics.</p>
+            <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-width="78%"></div></div>
+            <ul class="bento-specs">
+              <li>SolidWorks parametric 3D modelling, assembly mating &amp; orthographic projection drawings</li>
+              <li>Diagnostic &amp; test instrumentation: <strong>FORScan</strong> &amp; <strong>OBD-II</strong> fault code scanning</li>
+              <li>Automotive mechanical fault-finding, servicing, part installations &amp; 3.5-tonne van operation</li>
+            </ul>
+          </div>
+
+          <!-- Pillar 3: Software & Systems (Competent) -->
+          <div class="bento-card glass-card spotlight-card reveal-up">
+            <div class="bento-top">
+              <div class="bento-icon icon-blue"><i data-lucide="terminal"></i></div>
+              <div class="proficiency-pill level-competent">LEVEL: COMPETENT</div>
+            </div>
+            <h3 class="bento-title">Software &amp; Linux Systems</h3>
+            <p class="bento-desc">Daily Linux systems customisation alongside engineering computation and modern web styling.</p>
+            <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-width="76%"></div></div>
+            <ul class="bento-specs">
+              <li>Linux administration (<strong>Arch Linux</strong>, <strong>NixOS</strong> &amp; <strong>Wayland</strong> environments), Windows &amp; macOS</li>
+              <li><strong>Python</strong> scripting, <strong>MATLAB</strong> matrices/plotting, <strong>HTML5</strong> &amp; modular <strong>CSS/SCSS</strong></li>
+              <li>Technical documentation, POS platforms &amp; HMRC self-employed compliance</li>
+            </ul>
+          </div>
+
+          <!-- Pillar 4: Prototyping & Hardware (Foundation / Growing) -->
+          <div class="bento-card glass-card spotlight-card reveal-up">
+            <div class="bento-top">
+              <div class="bento-icon icon-indigo"><i data-lucide="cpu"></i></div>
+              <div class="proficiency-pill level-growing">LEVEL: AMATEUR · EXPANDING</div>
+            </div>
+            <h3 class="bento-title">Prototyping &amp; Hardware Lab</h3>
+            <p class="bento-desc">Actively expanding bench electronics and electromechanical build workflows during BEng studies.</p>
+            <div class="meter-track" aria-hidden="true"><div class="meter-fill" data-width="58%"></div></div>
+            <ul class="bento-specs">
+              <li>Mechanical assembly, compound gear trains &amp; concept-to-build physical prototyping</li>
+              <li>DC circuit wiring, multimeter fault-finding &amp; component-level bench testing</li>
+              <li>Safe workshop practices, precision tool handling &amp; structured engineering lab notes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. OPERATIONAL & TECHNICAL EXPERIENCE LOG
+    ========================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-code">[ 04 // FIELD &amp; WORKSPACE LOG ]</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <div class="section-heading-row">
+            <div>
+              <h2 class="section-title">Work Experience</h2>
+              <p class="section-subtitle">A track record of reliability across automotive diagnostics, ride safety, logistics, and team leadership.</p>
+            </div>
+
+            <!-- Google MaterialSegmented Filter Pills -->
+            <div class="filter-pills" role="tablist" aria-label="Filter Work Experience">
+              <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">All Roles (5)</button>
+              <button type="button" class="filter-chip" data-filter="technical" role="tab" aria-selected="false">Technical &amp; Safety</button>
+              <button type="button" class="filter-chip" data-filter="leadership" role="tab" aria-selected="false">Leadership &amp; Ops</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-rail-progress" id="timeline-progress"></div>
+          </div>
+
+          <!-- Role 1: The Velvet Coaster -->
+          <article class="timeline-item reveal-up" data-category="leadership">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="tl-header">
+                <div>
+                  <span class="tl-org">The Velvet Coaster (J.D. Wetherspoon)</span>
+                  <h3 class="tl-role">Bar Team Leader <span class="tl-prev-role">· promoted from Bar Associate</span></h3>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-date">03/2025 – Current</span>
+                  <span class="tl-loc"><i data-lucide="map-pin"></i> Blackpool, Lancashire</span>
+                </div>
+              </div>
+
+              <div class="sub-roles-grid">
+                <div class="sub-role-box">
+                  <div class="sub-role-head">
+                    <strong>Bar Team Leader</strong>
+                    <span class="mono-tag">02/2026 – Current</span>
+                  </div>
+                  <ul>
+                    <li>Lead and coordinate bar team members during shifts to maintain smooth front-of-house operations and consistent CQSMA standards.</li>
+                    <li>Manage staff break schedules, resolve customer complaints, and rectify associate errors during peak periods at one of the busiest pubs in the UK.</li>
+                  </ul>
+                </div>
+
+                <div class="sub-role-box">
+                  <div class="sub-role-head">
+                    <strong>Bar Associate</strong>
+                    <span class="mono-tag">03/2025 – 02/2026</span>
+                  </div>
+                  <ul>
+                    <li>Delivered high-volume beverage service and POS transactions for 200–600 guests per shift while strictly adhering to Challenge 25 regulations.</li>
+                    <li>Drove sales through strategic upselling, consistently increasing average order values and contributing to team-wide performance bonuses.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 2: Car Cosmetics -->
+          <article class="timeline-item reveal-up" data-category="technical">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="tl-header">
+                <div>
+                  <span class="tl-org">Car Cosmetics</span>
+                  <h3 class="tl-role">Apprentice Technician</h3>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-date">05/2025 – 11/2025</span>
+                  <span class="tl-loc"><i data-lucide="map-pin"></i> Blackpool, Lancashire</span>
+                </div>
+              </div>
+              <ul class="tl-bullets">
+                <li>Diagnosed and repaired mechanical faults, interrogated ECU fault codes via OBD-II / FORScan diagnostic tools, and carried out routine vehicle servicing.</li>
+                <li>Performed preventative maintenance, fluid checks, and mechanical part installations with systematic workshop safety and precision.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3: 313 Logistics, Amazon UK -->
+          <article class="timeline-item reveal-up" data-category="leadership technical">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="tl-header">
+                <div>
+                  <span class="tl-org">313 Logistics · Amazon UK</span>
+                  <h3 class="tl-role">Multi-Drop Delivery Driver (Self-Employed)</h3>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-date">11/2024 – 04/2025</span>
+                  <span class="tl-loc"><i data-lucide="map-pin"></i> Preston, Lancashire</span>
+                </div>
+              </div>
+              <ul class="tl-bullets">
+                <li>Operated a 3.5-tonne commercial van managing daily route logistics and delivery of up to <strong>315 parcels across 180+ stops per day</strong> with full compliance and photo verification.</li>
+                <li>Operated independently as a sole trader, managing accounts, tax records, and National Insurance filings directly with HMRC.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 4: Blackpool Pleasure Beach -->
+          <article class="timeline-item reveal-up" data-category="technical leadership">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="tl-header">
+                <div>
+                  <span class="tl-org">Blackpool Pleasure Beach</span>
+                  <h3 class="tl-role">Ride Operator</h3>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-date">03/2023 – 11/2024</span>
+                  <span class="tl-loc"><i data-lucide="map-pin"></i> Blackpool, Lancashire</span>
+                </div>
+              </div>
+              <ul class="tl-bullets">
+                <li>Operated flagship amusement rides and executed rigorous pre-opening mechanical/safety inspections, assisting engineering mechanics in diagnosing faults to prevent incidents and minimise downtime.</li>
+                <li>Trained and mentored incoming operators to uphold strict health-and-safety protocols and high-throughput dispatch efficiency.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 5: McDonald's -->
+          <article class="timeline-item reveal-up" data-category="leadership">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-card spotlight-card">
+              <div class="tl-header">
+                <div>
+                  <span class="tl-org">McDonald’s</span>
+                  <h3 class="tl-role">Crew Member</h3>
+                </div>
+                <div class="tl-meta">
+                  <span class="tl-date">03/2022 – 02/2023</span>
+                  <span class="tl-loc"><i data-lucide="map-pin"></i> Blackpool, Lancashire</span>
+                </div>
+              </div>
+              <ul class="tl-bullets">
+                <li>Delivered fast-paced front-of-house customer service and accurate POS operation across peak-demand shifts.</li>
+                <li>Collaborated closely within cross-functional shift teams to maintain service speed and quality standards.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05. EDUCATION, COURSES, CERTIFICATES & AWARDS
+    ========================================================== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow">
+            <span class="eyebrow-code">[ 05 // ACADEMIC &amp; CREDENTIAL SCHEMATIC ]</span>
+            <span class="eyebrow-line"></span>
+          </div>
+          <div class="section-heading-row">
+            <h2 class="section-title">Education, Courses &amp; Certifications</h2>
+            <p class="section-subtitle">Academic foundation in Electrical &amp; Electronic Engineering backed by industry CAD and programming training.</p>
+          </div>
+        </div>
+
+        <div class="academics-layout">
+          <!-- Left Column: Academic Degrees & Qualifications -->
+          <div class="edu-column">
+            <h3 class="column-label"><i data-lucide="graduation-cap"></i> Academic Qualifications</h3>
+
+            <div class="edu-card glass-card spotlight-card reveal-up">
+              <div class="edu-top">
+                <span class="m3-chip chip-blue">09/2026 – Current</span>
+                <span class="mono-tag">Preston, UK</span>
+              </div>
+              <h4>BEng (Hons) Electrical &amp; Electronic Engineering</h4>
+              <p class="edu-inst">University of Lancashire · Foundation Year</p>
+              <p class="edu-modules">
+                <strong>Core Focus:</strong> Engineering Mathematics, Circuit Fundamentals, Parametric CAD (SolidWorks &amp; Orthographic Projection), &amp; Physical Prototyping.
+              </p>
+            </div>
+
+            <div class="edu-card glass-card spotlight-card reveal-up">
+              <div class="edu-top">
+                <span class="m3-chip chip-tonal">09/2021 – 08/2023</span>
+                <span class="mono-tag">Blackpool, UK</span>
+              </div>
+              <h4>BTEC National Diploma &amp; A-Level</h4>
+              <p class="edu-inst">Blackpool Sixth Form College</p>
+              <ul class="edu-grades">
+                <li><span>Pearson BTEC Level 3 National Diploma in Information Technology</span> <strong class="grade-badge">D*D*</strong></li>
+                <li><span>OCR A-Level Computer Science</span> <strong class="grade-badge muted">E</strong></li>
+              </ul>
+            </div>
+
+            <div class="edu-card glass-card spotlight-card reveal-up">
+              <div class="edu-top">
+                <span class="m3-chip chip-tonal">09/2016 – 06/2021</span>
+                <span class="mono-tag">Blackpool, UK</span>
+              </div>
+              <h4>GCSEs &amp; Technical Awards (9 Qualifications)</h4>
+              <p class="edu-inst">St Mary’s Catholic Academy</p>
+              <div class="gcse-chip-grid">
+                <span>Art &amp; Design (Photography): <strong>9</strong></span>
+                <span>BTEC Digital IT: <strong>D*</strong></span>
+                <span>Religious Studies: <strong>7</strong></span>
+                <span>English Language: <strong>6</strong></span>
+                <span>Biology: <strong>6</strong></span>
+                <span>Physics: <strong>5</strong></span>
+                <span>Chemistry: <strong>5</strong></span>
+                <span>English Literature: <strong>5</strong></span>
+                <span>Mathematics: <strong>4</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Technical Courses, Licences & Awards -->
+          <div class="edu-column">
+            <h3 class="column-label"><i data-lucide="award"></i> Technical Courses, Licences &amp; Awards</h3>
+
+            <!-- Courses -->
+            <div class="cred-group glass-card spotlight-card reveal-up">
+              <div class="cred-group-title">Engineering &amp; Computing Courses</div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>CSWA — Certified SOLIDWORKS Associate</strong>
+                  <span class="status-pill in-prog">In Progress</span>
+                </div>
+                <span class="cred-org">Dassault Systèmes · Preston, UK</span>
+                <p>Developing parametric 3D part modelling, assembly mating, and BS/ISO engineering drawing workflows.</p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>MATLAB Onramp</strong>
+                  <span class="status-pill scheduled">12/2026</span>
+                </div>
+                <span class="cred-org">MathWorks</span>
+                <p>Vectors, matrices, scientific plotting, and computational scripting for engineering data analysis.</p>
+              </div>
+
+              <div class="cred-item">
+                <div class="cred-head">
+                  <strong>Cisco Python Essentials</strong>
+                  <span class="status-pill in-prog">In Progress</span>
+                </div>
+                <span class="cred-org">Cisco Networking Academy</span>
+                <p>Core Python programming, algorithmic problem-solving, and data structures coursework.</p>
+              </div>
+            </div>
+
+            <!-- Licences & Certificates -->
+            <div class="cred-duo-grid reveal-up">
+              <div class="mini-cred-card glass-card spotlight-card">
+                <div class="mini-cred-icon"><i data-lucide="car"></i></div>
+                <h4>Full UK Driving Licence</h4>
+                <p class="mono-spec">Categories: AM · B · BE</p>
+                <p class="mini-desc">Full car, light commercial van (3.5t), and heavy trailer towing entitlement.</p>
+              </div>
+
+              <div class="mini-cred-card glass-card spotlight-card">
+                <div class="mini-cred-icon"><i data-lucide="shield-check"></i></div>
+                <h4>ACT Awareness Certified</h4>
+                <p class="mono-spec">Counter-Terrorism UK</p>
+                <p class="mini-desc">In-person threat identification &amp; incident response training completed at BPB.</p>
+              </div>
+            </div>
+
+            <!-- Honours & Awards -->
+            <div class="cred-group glass-card spotlight-card reveal-up">
+              <div class="cred-group-title">Leadership &amp; Achievement Awards</div>
+              <div class="awards-list">
+                <div class="award-row">
+                  <span class="award-badge"><i data-lucide="compass"></i></span>
+                  <div>
+                    <strong>Duke of Edinburgh — Bronze Award</strong>
+                    <p>Volunteering, physical fitness, skill development &amp; map/compass navigation expedition.</p>
+                  </div>
+                </div>
+                <div class="award-row">
+                  <span class="award-badge"><i data-lucide="briefcase"></i></span>
+                  <div>
+                    <strong>Career Ready UK Programme</strong>
+                    <p>Completed employer mentoring, workplace masterclasses &amp; career readiness workshops.</p>
+                  </div>
+                </div>
+                <div class="award-row">
+                  <span class="award-badge"><i data-lucide="sparkles"></i></span>
+                  <div>
+                    <strong>Heroes Award — Humanutopia</strong>
+                    <p>Personal development, leadership communication &amp; confidence-building programme.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06. CONTACT / DISPATCH TERMINAL
+    ========================================================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="blueprint-frame contact-frame reveal-up">
+          <span class="crosshair ch-tl" aria-hidden="true"></span>
+          <span class="crosshair ch-tr" aria-hidden="true"></span>
+          <span class="crosshair ch-bl" aria-hidden="true"></span>
+          <span class="crosshair ch-br" aria-hidden="true"></span>
+
+          <div class="contact-grid">
+            <div class="contact-copy">
+              <span class="m3-chip chip-emerald">
+                <span class="live-dot"></span>
+                AVAILABLE FOR TECHNICAL &amp; JUNIOR ENGINEERING ROLES
+              </span>
+              <h2 class="contact-title">Ready to contribute on the bench, in CAD, or in the field.</h2>
+              <p class="contact-desc">
+                Looking for an enthusiastic junior technician, placement student, or engineering apprentice/undergraduate in <strong>Preston, Blackpool, or across Lancashire</strong>? Let’s connect.
+              </p>
+
+              <div class="contact-actions">
+                <a href="mailto:leeparkinson@protonmail.com" class="btn-primary magnetic-btn">
+                  <i data-lucide="send"></i>
+                  <span>Email Lee Directly</span>
+                </a>
+                <button type="button" class="btn-glass" id="copy-email-btn" data-email="leeparkinson@protonmail.com">
+                  <i data-lucide="copy"></i>
+                  <span id="copy-email-text">Copy Email Address</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-channels">
+              <a href="mailto:leeparkinson@protonmail.com" class="channel-card glass-panel spotlight-card">
+                <div class="ch-icon"><i data-lucide="mail"></i></div>
+                <div class="ch-details">
+                  <span class="ch-label">DIRECT ELECTRONIC MAIL</span>
+                  <strong class="ch-value">leeparkinson@protonmail.com</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="ch-arrow"></i>
+              </a>
+
+              <a href="tel:+447940212007" class="channel-card glass-panel spotlight-card">
+                <div class="ch-icon"><i data-lucide="phone-call"></i></div>
+                <div class="ch-details">
+                  <span class="ch-label">DIRECT MOBILE</span>
+                  <strong class="ch-value">07940 212007</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="ch-arrow"></i>
+              </a>
+
+              <a href="https://www.linkedin.com/in/leeparkinson04" target="_blank" rel="noopener noreferrer" class="channel-card glass-panel spotlight-card">
+                <div class="ch-icon"><i data-lucide="linkedin"></i></div>
+                <div class="ch-details">
+                  <span class="ch-label">LINKEDIN NETWORK</span>
+                  <strong class="ch-value">linkedin.com/in/leeparkinson04</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="ch-arrow"></i>
+              </a>
+
+              <a href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer" class="channel-card glass-panel spotlight-card">
+                <div class="ch-icon"><i data-lucide="github"></i></div>
+                <div class="ch-details">
+                  <span class="ch-label">GITHUB REPOSITORIES</span>
+                  <strong class="ch-value">github.com/leeprky</strong>
+                </div>
+                <i data-lucide="arrow-up-right" class="ch-arrow"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="mono-spec">© 2026 LEE S. PARKINSON</span>
+        <span class="telemetry-divider">·</span>
+        <span class="mono-spec">PRESTON, LANCASHIRE, UK</span>
+      </div>
+      <div class="footer-right">
+        <span class="mono-spec">ENGINEERED WITH GSAP 3.13 + LENIS · BLUEPRINT UI</span>
+        <a href="#top" class="back-top-pill" aria-label="Scroll back to top">
+          <i data-lucide="arrow-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External Animation & Icon Engines -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+
+  <!-- Portfolio Application Logic -->
+  <script src="./js/main.js"></script>
+</body>
+</html>
