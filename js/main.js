@@ -317,9 +317,14 @@
         onToggle: (self) => {
           if (self.isActive) {
             const id = sec.getAttribute("id");
-            navPills.forEach((pill) => {
-              pill.classList.toggle("active", pill.getAttribute("data-section") === id);
-            });
+            const hasMatchingPill = Array.from(navPills).some(
+              (pill) => pill.getAttribute("data-section") === id
+            );
+            if (hasMatchingPill) {
+              navPills.forEach((pill) => {
+                pill.classList.toggle("active", pill.getAttribute("data-section") === id);
+              });
+            }
           }
         },
       });
