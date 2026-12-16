@@ -1,140 +1,99 @@
-(() => {
-  "use strict";
+const STORAGE_KEY = "color-scheme";
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const darkPreference = window.matchMedia("(prefers-color-scheme: dark)");
 
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Render icons
-  if (window.lucide) {
-    window.lucide.createIcons();
+function readStoredScheme() {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY);
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
   }
+}
 
-  // Theme toggle
-  const root = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("lsp-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
-  }
-
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("lsp-theme", next);
-    });
-  }
-
-  // Copy email button
-  const copyBtn = document.getElementById("copy-email-btn");
-  const copyText = document.getElementById("copy-email-text");
-  if (copyBtn && copyText) {
-    copyBtn.addEventListener("click", async () => {
-      const email = copyBtn.getAttribute("data-email") || "leeparkinson@protonmail.com";
-      try {
-        await navigator.clipboard.writeText(email);
-        copyText.textContent = "Copied!";
-        setTimeout(() => {
-          copyText.textContent = "Copy email";
-        }, 2200);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    });
-  }
-
-  // Smooth scrolling (Lenis + GSAP ScrollTrigger)
-  let lenis = null;
-  const hasGSAP = typeof window.gsap !== "undefined";
-
-  if (hasGSAP && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-  }
-
-  if (!prefersReducedMotion && typeof window.Lenis !== "undefined") {
-    lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    if (hasGSAP && window.ScrollTrigger) {
-      lenis.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
+function writeStoredScheme(value) {
+  try {
+    if (value === null) {
+      localStorage.removeItem(STORAGE_KEY);
     } else {
-      const raf = (time) => {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
+      localStorage.setItem(STORAGE_KEY, value);
+    }
+  } catch {
+    // Ignore storage errors when site data is blocked
+  }
+}
+
+function applyScheme(storedScheme) {
+  if (!colorSchemeMeta) return;
+  colorSchemeMeta.content = storedScheme ?? "light dark";
+}
+
+function initThemeToggle() {
+  const toggleBtn = document.querySelector("[data-theme-toggle]");
+  if (!toggleBtn || !colorSchemeMeta) return;
+
+  toggleBtn.addEventListener("click", () => {
+    const systemScheme = darkPreference.matches ? "dark" : "light";
+    const renderedScheme = readStoredScheme() ?? systemScheme;
+    const targetScheme = renderedScheme === "dark" ? "light" : "dark";
+    const nextStored = targetScheme === systemScheme ? null : targetScheme;
+
+    writeStoredScheme(nextStored);
+    applyScheme(nextStored);
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === STORAGE_KEY) {
+      applyScheme(readStoredScheme());
+    }
+  });
+}
+
+function initProjectFilter() {
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn[data-filter]"));
+  const filterItems = Array.from(document.querySelectorAll("[data-category]"));
+  const sections = Array.from(document.querySelectorAll("[data-section-group]"));
+  const statusEl = document.querySelector("[data-filter-status]");
+
+  if (filterButtons.length === 0 || filterItems.length === 0) return;
+
+  function applyFilter(filter) {
+    for (const btn of filterButtons) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
+    }
+
+    let visibleCount = 0;
+    for (const item of filterItems) {
+      const categories = (item.dataset.category ?? "").split(/\s+/).filter(Boolean);
+      const isVisible = filter === "all" || categories.includes(filter);
+      item.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    }
+
+    for (const section of sections) {
+      const visibleChildren = section.querySelectorAll("[data-category]:not([hidden])");
+      section.hidden = visibleChildren.length === 0;
+    }
+
+    if (statusEl) {
+      const labels = {
+        all: "all projects",
+        featured: "featured projects",
+        apps: "apps",
+        themes: "themes & tools",
       };
-      requestAnimationFrame(raf);
+      const label = labels[filter] ?? "projects";
+      const noun = visibleCount === 1 ? "project" : "projects";
+      statusEl.textContent = `Showing ${visibleCount} ${noun} (${label})`;
     }
   }
 
-  // Smooth anchor jumps
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const id = link.getAttribute("href");
-      if (!id || id === "#") return;
-      const target = document.querySelector(id);
-      if (!target) return;
-
-      e.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(target, { offset: -80, duration: 1.0 });
-      } else {
-        target.scrollIntoView({ behavior: "smooth" });
-      }
-    });
-  });
-
-  // Subtle GSAP animations
-  if (hasGSAP && !prefersReducedMotion) {
-    gsap.from(".hero-anim", {
-      y: 18,
-      opacity: 0,
-      duration: 0.7,
-      stagger: 0.08,
-      ease: "power2.out",
-    });
-
-    gsap.utils.toArray(".reveal").forEach((el) => {
-      gsap.from(el, {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 88%",
-          toggleActions: "play none none none",
-        },
-      });
-    });
-
-    // Active navbar pill sync
-    const navLinks = document.querySelectorAll(".nav-link");
-    document.querySelectorAll("main section[id]").forEach((section) => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 45%",
-        end: "bottom 45%",
-        onToggle: (self) => {
-          if (!self.isActive) return;
-          const id = section.getAttribute("id");
-          const exists = Array.from(navLinks).some((l) => l.getAttribute("data-section") === id);
-          if (exists) {
-            navLinks.forEach((l) => {
-              l.classList.toggle("active", l.getAttribute("data-section") === id);
-            });
-          }
-        },
-      });
-    });
-
-    window.addEventListener("load", () => {
-      ScrollTrigger.refresh();
+  for (const btn of filterButtons) {
+    btn.addEventListener("click", () => {
+      applyFilter(btn.dataset.filter ?? "all");
     });
   }
-})();
+}
+
+initThemeToggle();
+initProjectFilter();
