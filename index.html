@@ -4,22 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lee S. Parkinson — Identity, in lines.</title>
-  <meta name="description" content="Quantized line field dashboard for Lee S. Parkinson (@leeprky): Portfolio, Drunk Uno, MicroFit, and open-source utilities.">
+  <meta name="description" content="Darkboard quantized line field dashboard for Lee S. Parkinson (@leeprky): Portfolio & CV, Drunk Uno, MicroFit, and open-source utilities.">
+  <script>
+    try {
+      if (localStorage.getItem('qlf-theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
     :root {
-      --paper: #fafaf8;
-      --ink: #202220;
-      --ink-muted: rgba(32, 34, 32, 0.68);
-      --ink-soft: rgba(32, 34, 32, 0.48);
-      --hairline: rgba(32, 34, 32, 0.12);
-      --hairline-strong: rgba(32, 34, 32, 0.24);
+      --paper: #111212;
+      --ink: #f2f2ee;
+      --ink-muted: rgba(242, 242, 238, 0.68);
+      --ink-soft: rgba(242, 242, 238, 0.48);
+      --hairline: rgba(250, 250, 248, 0.14);
+      --hairline-strong: rgba(250, 250, 248, 0.28);
+      --plate-border: rgba(250, 250, 248, 0.18);
+      --dialog-surface: #181a1b;
+      --dialog-code-bg: #0c0d0e;
       --accent: #267dff;
       --font-serif: Georgia, "Times New Roman", Times, serif;
       --font-sans: Arial, Helvetica, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
       --radius-card: 17px;
       --gap-cards: 19px;
+    }
+
+    :root[data-theme="light"] {
+      --paper: #fafaf8;
+      --ink: #202220;
+      --ink-muted: rgba(32, 34, 32, 0.68);
+      --ink-soft: rgba(32, 34, 32, 0.48);
+      --hairline: rgba(32, 34, 32, 0.12);
+      --hairline-strong: rgba(32, 34, 32, 0.24);
+      --plate-border: rgba(32, 34, 32, 0.12);
+      --dialog-surface: #fafaf8;
+      --dialog-code-bg: #f2f2ee;
     }
 
     *, *::before, *::after {
@@ -109,6 +131,7 @@
 
     .top-link:focus-visible,
     .motion-toggle:focus-visible,
+    .theme-toggle:focus-visible,
     .repo-link:focus-visible,
     .dialog-close:focus-visible,
     .dialog-repo-link:focus-visible {
@@ -116,7 +139,8 @@
       outline-offset: 3px;
     }
 
-    .motion-toggle {
+    .motion-toggle,
+    .theme-toggle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -131,18 +155,21 @@
       cursor: pointer;
     }
 
-    .motion-toggle:hover {
+    .motion-toggle:hover,
+    .theme-toggle:hover {
       border-color: var(--ink);
     }
 
-    .motion-dot {
+    .motion-dot,
+    .theme-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--ink-soft);
     }
 
-    .motion-toggle[aria-pressed="true"] .motion-dot {
+    .motion-toggle[aria-pressed="true"] .motion-dot,
+    .theme-toggle[aria-pressed="true"] .theme-dot {
       background: var(--accent);
     }
 
@@ -191,7 +218,7 @@
       position: absolute;
       inset: 0;
       border-radius: var(--radius-card);
-      border: 1px solid rgba(32, 34, 32, 0.12);
+      border: 1px solid var(--plate-border);
       opacity: 0.7;
       transform: translateY(6px);
       transition: transform 300ms ease-out, opacity 300ms ease-out;
@@ -244,7 +271,7 @@
     .card[data-brand="microfit"] {
       background: #111212;
       color: #ec353e;
-      border-color: rgba(250, 250, 248, 0.12);
+      border-color: rgba(250, 250, 248, 0.22);
     }
 
     .card-slot:hover .card,
@@ -526,13 +553,13 @@
       padding: 24px;
       border: 1px solid var(--hairline-strong);
       border-radius: 17px;
-      background: var(--paper);
+      background: var(--dialog-surface);
       color: var(--ink);
       font-family: var(--font-sans);
     }
 
     dialog.source-dialog::backdrop {
-      background: rgba(32, 34, 32, 0.42);
+      background: rgba(10, 11, 12, 0.65);
     }
 
     .dialog-top {
@@ -596,7 +623,7 @@
       padding: 14px;
       border: 1px solid var(--hairline);
       border-radius: 10px;
-      background: #f2f2ee;
+      background: var(--dialog-code-bg);
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.55;
@@ -655,7 +682,12 @@
     <header class="top-bar">
       <p class="signature">leeprky.github.io / Visual studies</p>
       <div class="top-controls">
+        <a class="top-link" href="./portfolio/">Portfolio &amp; CV</a>
         <a class="top-link" href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer">github.com/leeprky</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="true" aria-label="Darkboard mode">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span data-theme-label>Darkboard</span>
+        </button>
         <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="true" aria-label="Live motion">
           <span class="motion-dot" aria-hidden="true"></span>
           <span>Live motion</span>
@@ -1069,6 +1101,52 @@
         }
         ctx.globalAlpha = 1;
       }
+
+      // Wire Darkboard / Light theme toggle synced via qlf-theme
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeLabelEl = themeToggleBtn ? themeToggleBtn.querySelector('[data-theme-label]') : null;
+
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem('qlf-theme') === 'light' ? 'light' : 'dark';
+        } catch {
+          return 'dark';
+        }
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        if (themeToggleBtn) {
+          const isDark = theme !== 'light';
+          themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+          themeToggleBtn.setAttribute('aria-label', isDark ? 'Darkboard mode active' : 'Light paper mode active');
+        }
+        if (themeLabelEl) {
+          themeLabelEl.textContent = theme === 'light' ? 'Light paper' : 'Darkboard';
+        }
+      }
+
+      applyTheme(getSavedTheme());
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const next = getSavedTheme() === 'light' ? 'dark' : 'light';
+          try {
+            localStorage.setItem('qlf-theme', next);
+          } catch {}
+          applyTheme(next);
+        });
+      }
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'qlf-theme') {
+          applyTheme(getSavedTheme());
+        }
+      });
 
       // Initialize fallback if Canvas 2D / Path2D unavailable
       if (!supportsCanvasAndPath2D()) {
