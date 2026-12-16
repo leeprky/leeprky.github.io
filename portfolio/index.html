@@ -241,6 +241,63 @@
       border-bottom-color: var(--accent);
     }
 
+    .open-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .telemetry-strip {
+      margin: 18px 0 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      padding: 14px 0 0;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .telemetry-item strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 400;
+      margin-bottom: 2px;
+    }
+
+    .grid-ethos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 19px;
+      align-items: stretch;
+    }
+
+    .cv-card-badge.badge-blue {
+      color: #4eaeff;
+    }
+
+    .cv-card-badge.badge-red {
+      color: #ec353e;
+    }
+
+    .cv-card-badge.badge-sky {
+      color: #91dcff;
+    }
+
+    :root[data-theme="light"] .cv-card-badge.badge-blue,
+    :root[data-theme="light"] .cv-card-badge.badge-sky {
+      color: #2152e7;
+    }
+
+    :root[data-theme="light"] .cv-card-badge.badge-red {
+      color: #c81e28;
+    }
+
     /* Stacked depth plate pattern (zero blur, translate only) */
     .card-slot {
       position: relative;
@@ -693,14 +750,17 @@
         grid-template-columns: 1fr;
       }
 
-      .grid-three {
+      .grid-three,
+      .grid-ethos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 650px) {
       .grid-two,
-      .grid-three {
+      .grid-three,
+      .grid-ethos,
+      .telemetry-strip {
         grid-template-columns: 1fr;
       }
     }
@@ -741,9 +801,9 @@
     <main id="main-content" tabindex="-1">
       <section class="hero-grid" aria-labelledby="page-heading">
         <div>
-          <p class="hero-kicker">leeprky.github.io/portfolio · Curriculum Vitae</p>
+          <p class="hero-kicker"><span class="open-dot" aria-hidden="true"></span>leeprky.github.io/portfolio // open to junior &amp; technical engineering roles</p>
           <h1 id="page-heading" class="editorial-title">Lee S. Parkinson</h1>
-          <p class="hero-role">Electrical Engineering Undergraduate &amp; Bar Team Leader</p>
+          <p class="hero-role">Electrical Engineering Undergraduate · Builder &amp; Team Leader</p>
           <p class="hero-summary">
             Currently an Electrical Engineering undergraduate, having developed extensive mechanical diagnostics, service, and repair skills through a completed apprenticeship at Car Cosmetics. Demonstrated team-leading and health-and-safety knowledge alongside large-scale customer service delivery at both J.D. Wetherspoon and Blackpool Pleasure Beach. Seeking to apply my analytical skills and technical engineering knowledge within a technical or junior engineering position.
           </p>
@@ -753,15 +813,21 @@
             <a href="https://linkedin.com/in/leeparkinson04" target="_blank" rel="noopener noreferrer">linkedin.com/in/leeparkinson04</a>
             <a href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer">github.com/leeprky</a>
           </div>
+          <div class="telemetry-strip" aria-label="Workshop highlights">
+            <div class="telemetry-item"><strong>256:1</strong>Compound Gear Prototype</div>
+            <div class="telemetry-item"><strong>OBD-II / FORScan</strong>Mechanical Diagnostics</div>
+            <div class="telemetry-item"><strong>Arch / NixOS</strong>Wayland Daily Driver</div>
+            <div class="telemetry-item"><strong>SolidWorks · Kotlin</strong>CAD &amp; Mobile Stack</div>
+          </div>
         </div>
 
         <div class="card-slot">
           <div class="card-plate" data-tone="field" aria-hidden="true"></div>
-          <article class="field-card" tabindex="0" data-brand="portfolio" aria-label="Portfolio quantized line field — LP Circuit Mark. Focus or hover to inspect structure.">
+          <article class="field-card" tabindex="0" data-brand="portfolio" aria-label="Portfolio quantized line field — LP Workshop Mark. Focus or hover to inspect structure.">
             <div class="card-head">
               <div class="card-identity">
                 <canvas class="brand-mark-canvas" width="24" height="24" aria-hidden="true"></canvas>
-                <h2 class="brand-name">LP // EEE Field</h2>
+                <h2 class="brand-name">LP // WORKSHOP</h2>
               </div>
               <span class="card-status" data-status>READY</span>
             </div>
@@ -769,19 +835,71 @@
             <div class="field-stage">
               <canvas class="field-canvas" aria-hidden="true"></canvas>
               <div class="card-fallback">
-                <p>LP Circuit Mark (24×24 Path2D, scale 0.82, seed 3)</p>
+                <p>LP Workshop Mark (24×24 Path2D, scale 0.82, seed 3)</p>
                 <p>Electrical &amp; Electronic Engineering · CAD · Software</p>
               </div>
             </div>
 
             <div class="field-foot">
-              <p class="field-tagline">Engineering, in focus.</p>
+              <p class="field-tagline">Wrench, wire, compile, repeat.</p>
               <div class="card-actions">
                 <a class="card-link" href="#projects">Browse projects ↓</a>
                 <button type="button" class="source-btn" id="open-source-btn">Reveal the source →</button>
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- How I Build -->
+      <section class="cv-section" aria-labelledby="ethos-heading">
+        <div class="section-head">
+          <h2 id="ethos-heading" class="section-title">How I Build</h2>
+          <p class="section-kicker">00 · Engineering Ethos</p>
+        </div>
+
+        <div class="grid-ethos">
+          <div class="card-slot">
+            <div class="card-plate" aria-hidden="true"></div>
+            <article class="cv-card">
+              <div class="cv-card-meta">
+                <span>[01] Diagnostics</span>
+                <span class="cv-card-badge badge-blue">Hands-On</span>
+              </div>
+              <h3 class="cv-card-title">Take it apart first</h3>
+              <p class="cv-card-copy">
+                From disassembling 256:1 gear trains and scanning OBD-II fault codes at Car Cosmetics to overhauling Discord UI from raw SCSS — understand how something fails before trying to improve it.
+              </p>
+            </article>
+          </div>
+
+          <div class="card-slot">
+            <div class="card-plate" aria-hidden="true"></div>
+            <article class="cv-card">
+              <div class="cv-card-meta">
+                <span>[02] Reliability</span>
+                <span class="cv-card-badge badge-sky">High-Volume</span>
+              </div>
+              <h3 class="cv-card-title">Calm in high-volume rooms</h3>
+              <p class="cv-card-copy">
+                Leading peak shifts for 200–600 guests at The Velvet Coaster and running pre-opening safety checks on Blackpool Pleasure Beach rides builds steady judgment when things go wrong.
+              </p>
+            </article>
+          </div>
+
+          <div class="card-slot">
+            <div class="card-plate" aria-hidden="true"></div>
+            <article class="cv-card">
+              <div class="cv-card-meta">
+                <span>[03] Craft</span>
+                <span class="cv-card-badge badge-red">Design + Code</span>
+              </div>
+              <h3 class="cv-card-title">Precision meets feel</h3>
+              <p class="cv-card-copy">
+                Pairing a Grade 9 Photography visual eye with SolidWorks orthographic projection, Material 3 Expressive Android/Wear OS apps, and custom Arch/NixOS Wayland environments.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -816,7 +934,7 @@
             <article class="cv-card">
               <div class="cv-card-meta">
                 <span>Engineering Design &amp; Prototyping</span>
-                <span class="cv-card-badge">256:1 Gear Train</span>
+                <span class="cv-card-badge badge-blue">256:1 Gear Train</span>
               </div>
               <h3 class="cv-card-title">Motorised Incline-Climbing Tricycle</h3>
               <ul class="cv-bullets">
@@ -831,7 +949,7 @@
             <article class="cv-card">
               <div class="cv-card-meta">
                 <span>Mobile &amp; Wearable</span>
-                <span class="cv-card-badge">Kotlin · Wear OS</span>
+                <span class="cv-card-badge badge-red">Kotlin · Wear OS</span>
               </div>
               <h3 class="cv-card-title">MicroFit</h3>
               <p class="cv-card-copy">
@@ -849,7 +967,7 @@
             <article class="cv-card">
               <div class="cv-card-meta">
                 <span>Web Application</span>
-                <span class="cv-card-badge">HTML · JS</span>
+                <span class="cv-card-badge badge-sky">HTML · JS</span>
               </div>
               <h3 class="cv-card-title">Drunk Uno</h3>
               <p class="cv-card-copy">
@@ -1183,8 +1301,8 @@
     </main>
 
     <footer class="site-footer">
-      <p>A study of recognition and reconstruction.</p>
-      <p>One path. A field of light. Four line weights.</p>
+      <p>Lee S. Parkinson — Built in Preston, Lancashire.</p>
+      <p>Hardware, software &amp; four line weights.</p>
     </footer>
   </div>
 
@@ -1197,7 +1315,7 @@
       <button type="button" id="dialog-close" class="dialog-close">Close</button>
     </div>
     <p id="dialog-desc" class="dialog-desc">
-      Engineering, in focus. Sampled once at 300×300 (60×60 cells, 5×5 supersampling) using Rec.709 luminance.
+      Wrench, wire, compile, repeat. Sampled once at 300×300 (60×60 cells, 5×5 supersampling) using Rec.709 luminance.
     </p>
     <pre class="dialog-path-block"><code>M3.2 4 H7.4 V15.8 H12.6 V19.8 H3.2 Z M11.4 4 H20.4 V13.2 H15.4 V19.8 H11.4 Z M15.4 7.2 V10 H17.4 V7.2 Z M7.4 8.6 H11.4 V11.2 H7.4 Z M2.4 20.6 H5.2 V22.4 H2.4 Z M18.6 1.6 H21.6 V3.4 H18.6 Z</code></pre>
     <div class="dialog-actions">

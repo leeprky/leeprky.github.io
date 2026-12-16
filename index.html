@@ -190,11 +190,48 @@
 
     .editorial-intro {
       margin: 14px 0 0;
-      max-width: 56ch;
+      max-width: 60ch;
       font-family: var(--font-sans);
       font-size: 17px;
       line-height: 1.5;
       color: var(--ink-muted);
+    }
+
+    .workbench-strip {
+      margin: 22px 0 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 24px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .workbench-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .workbench-key {
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+    }
+
+    .workbench-val {
+      color: var(--ink);
+    }
+
+    .status-flag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
     }
 
     /* Three-card field grid */
@@ -680,7 +717,7 @@
 
   <div class="page-shell">
     <header class="top-bar">
-      <p class="signature">leeprky.github.io / Visual studies</p>
+      <p class="signature">leeprky.github.io // preston, uk</p>
       <div class="top-controls">
         <a class="top-link" href="./portfolio/">Portfolio &amp; CV</a>
         <a class="top-link" href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer">github.com/leeprky</a>
@@ -697,8 +734,14 @@
 
     <main id="main-content" tabindex="-1">
       <section class="editorial-header" aria-labelledby="page-heading">
-        <h1 id="page-heading" class="editorial-title">Identity, in lines.</h1>
-        <p class="editorial-intro">Move through a familiar mark. Find the structure beneath the surface.</p>
+        <h1 id="page-heading" class="editorial-title">Built by hand, rendered in lines.</h1>
+        <p class="editorial-intro">Electrical Engineering undergraduate, Linux tinkerer, and app builder — from 256:1 gear-train prototypes and OBD-II diagnostics to Android wearables and late-night party apps.</p>
+        <div class="workbench-strip" aria-label="Builder snapshot">
+          <span class="workbench-item"><span class="workbench-key">DEGREE</span> <span class="workbench-val">BEng (Hons) EEE · UCLan</span></span>
+          <span class="workbench-item"><span class="workbench-key">SYSTEM</span> <span class="workbench-val">Arch / NixOS · Wayland</span></span>
+          <span class="workbench-item"><span class="workbench-key">TOOLKIT</span> <span class="workbench-val">SolidWorks · Kotlin · Python</span></span>
+          <span class="workbench-item"><span class="status-flag-dot" aria-hidden="true"></span><span class="workbench-key">STATUS</span> <span class="workbench-val">Open to Engineering Roles</span></span>
+        </div>
         <p class="fallback-notice" role="status">Canvas 2D or Path2D is unavailable in this browser; displaying static index cards.</p>
       </section>
 
@@ -706,7 +749,7 @@
         <div class="cards-grid">
           <div class="card-slot">
             <div class="card-plate" data-tone="portfolio" aria-hidden="true"></div>
-            <article class="card" tabindex="0" data-brand="portfolio" aria-label="Portfolio — Engineering, in focus. Press Tab for links or focus to inspect structure.">
+            <article class="card" tabindex="0" data-brand="portfolio" aria-label="Portfolio — Circuits, CAD &amp; workshop notes. Press Tab for links or focus to inspect structure.">
               <div class="card-head">
                 <div class="card-identity">
                   <canvas class="brand-mark-canvas" width="24" height="24" aria-hidden="true"></canvas>
@@ -724,7 +767,7 @@
               </div>
 
               <div class="card-foot">
-                <p class="card-tagline">Engineering, in focus.</p>
+                <p class="card-tagline">Circuits, CAD &amp; workshop notes.</p>
                 <div class="card-actions">
                   <a class="card-link" href="./portfolio/">Open Portfolio →</a>
                   <button type="button" class="source-btn" data-source="portfolio">Reveal the source →</button>
@@ -735,7 +778,7 @@
 
           <div class="card-slot">
             <div class="card-plate" data-tone="drunk-uno" aria-hidden="true"></div>
-            <article class="card" tabindex="0" data-brand="drunk-uno" aria-label="Drunk Uno — Play the live party deck. Press Tab for links or focus to inspect structure.">
+            <article class="card" tabindex="0" data-brand="drunk-uno" aria-label="Drunk Uno — For chaotic nights with mates. Press Tab for links or focus to inspect structure.">
               <div class="card-head">
                 <div class="card-identity">
                   <canvas class="brand-mark-canvas" width="24" height="24" aria-hidden="true"></canvas>
@@ -753,7 +796,7 @@
               </div>
 
               <div class="card-foot">
-                <p class="card-tagline">Play the live party deck.</p>
+                <p class="card-tagline">For chaotic nights with mates.</p>
                 <div class="card-actions">
                   <a class="card-link" href="https://leeprky.github.io/drunk-uno/" target="_blank" rel="noopener noreferrer">Launch Drunk Uno →</a>
                   <button type="button" class="source-btn" data-source="drunk-uno">Reveal the source →</button>
@@ -764,7 +807,7 @@
 
           <div class="card-slot">
             <div class="card-plate" data-tone="microfit" aria-hidden="true"></div>
-            <article class="card" tabindex="0" data-brand="microfit" aria-label="MicroFit — Track every rep &amp; macro. Press Tab for links or focus to inspect structure.">
+            <article class="card" tabindex="0" data-brand="microfit" aria-label="MicroFit — Strength, macros &amp; Wear OS. Press Tab for links or focus to inspect structure.">
               <div class="card-head">
                 <div class="card-identity">
                   <canvas class="brand-mark-canvas" width="24" height="24" aria-hidden="true"></canvas>
@@ -782,7 +825,7 @@
               </div>
 
               <div class="card-foot">
-                <p class="card-tagline">Track every rep &amp; macro.</p>
+                <p class="card-tagline">Strength, macros &amp; Wear OS.</p>
                 <div class="card-actions">
                   <a class="card-link" href="https://leeprky.github.io/MicroFit/" target="_blank" rel="noopener noreferrer">Open MicroFit →</a>
                   <button type="button" class="source-btn" data-source="microfit">Reveal the source →</button>
@@ -795,8 +838,8 @@
 
       <section class="archive-section" aria-labelledby="archive-heading">
         <div class="archive-header">
-          <h2 id="archive-heading" class="archive-title">Additional repositories</h2>
-          <p class="archive-note">Utilities, shell environments &amp; interface themes</p>
+          <h2 id="archive-heading" class="archive-title">Dotfiles, shell tools &amp; client themes</h2>
+          <p class="archive-note">Arch/ARM64 tinkering, Android utilities &amp; custom Discord UI</p>
         </div>
         <ul class="repo-list">
           <li class="repo-item">
@@ -846,8 +889,8 @@
     </main>
 
     <footer class="site-footer">
-      <p>A study of recognition and reconstruction.</p>
-      <p>One path. A field of light. Four line weights.</p>
+      <p>Lee S. Parkinson — Preston, Lancashire.</p>
+      <p>Hardware, software &amp; four line weights.</p>
     </footer>
   </div>
 
@@ -875,7 +918,7 @@
         portfolio: {
           id: 'portfolio',
           name: 'Portfolio',
-          tagline: 'Engineering, in focus.',
+          tagline: 'Circuits, CAD & workshop notes.',
           bg: '#eeeeeb',
           ink: '#202220',
           detection: '#267dff',
@@ -888,7 +931,7 @@
         'drunk-uno': {
           id: 'drunk-uno',
           name: 'Drunk Uno',
-          tagline: 'Play the live party deck.',
+          tagline: 'For chaotic nights with mates.',
           bg: '#2152e7',
           ink: '#c2dcff',
           detection: '#91dcff',
@@ -901,7 +944,7 @@
         microfit: {
           id: 'microfit',
           name: 'MicroFit',
-          tagline: 'Track every rep & macro.',
+          tagline: 'Strength, macros & Wear OS.',
           bg: '#111212',
           ink: '#ec353e',
           detection: '#4eaeff',
