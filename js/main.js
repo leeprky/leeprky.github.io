@@ -77,14 +77,15 @@ function initProjectFilter() {
 
     if (statusEl) {
       const labels = {
-        all: "all projects",
-        featured: "featured projects",
-        apps: "apps",
-        themes: "themes & tools",
+        all: "ALL",
+        featured: "FEATURED",
+        apps: "APPS",
+        themes: "THEMES & TOOLS",
       };
-      const label = labels[filter] ?? "projects";
-      const noun = visibleCount === 1 ? "project" : "projects";
-      statusEl.textContent = `Showing ${visibleCount} ${noun} (${label})`;
+      const label = labels[filter] ?? "MODULES";
+      const total = String(filterItems.length).padStart(2, "0");
+      const visible = String(visibleCount).padStart(2, "0");
+      statusEl.textContent = `SHOWING ${visible} / ${total} MODULES · ${label}`;
     }
   }
 

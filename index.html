@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lee S. Parkinson — Project Dashboard</title>
-  <meta name="description" content="Central project dashboard for Lee S. Parkinson (@leeprky): Portfolio, Drunk Uno, MicroFit, and open-source tools.">
+  <title>Lee S. Parkinson — Engineering &amp; Software Dashboard</title>
+  <meta name="description" content="Engineering and software workbench for Lee S. Parkinson (@leeprky): Portfolio, Drunk Uno, MicroFit, and open-source tools.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
     } catch {}
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./css/styles.css">
   <script type="module" src="./js/main.js"></script>
@@ -20,26 +23,27 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="./" class="brand">
-        <img src="./favicon.svg" alt="" class="brand-mark" width="28" height="28">
-        <span class="brand-handle">leeprky.github.io</span>
-      </a>
+      <div class="brand-group">
+        <a href="./" class="brand">
+          <img src="./favicon.svg" alt="" class="brand-mark" width="26" height="26">
+          <span>LP // leeprky.github.io</span>
+        </a>
+        <span class="route-tag">~/dashboard</span>
+      </div>
 
       <nav class="header-nav" aria-label="Primary">
-        <a href="./portfolio/" class="nav-link">Portfolio</a>
-        <a href="https://github.com/leeprky" class="nav-link" target="_blank" rel="noopener noreferrer">
-          GitHub Profile
-        </a>
+        <a href="./portfolio/" class="nav-link">~/portfolio</a>
+        <a href="https://github.com/leeprky" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button type="button" class="theme-toggle" data-theme-toggle>
           <span class="theme-option theme-option-light">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
             <span class="visually-hidden">Switch to light theme</span>
           </span>
           <span class="theme-option theme-option-dark">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
             </svg>
             <span class="visually-hidden">Switch to dark theme</span>
@@ -53,22 +57,41 @@
     <section class="hero">
       <div class="container">
         <p class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          @leeprky · Hub &amp; Launcher
+          <span class="eyebrow-led" aria-hidden="true"></span>
+          SYS // ELECTRICAL &amp; ELECTRONIC ENGINEERING · SOFTWARE
         </p>
-        <h1 id="content" tabindex="-1">Project Dashboard</h1>
+        <h1 id="content" tabindex="-1">Project Workbench</h1>
         <p class="hero-lead">
-          Freshly rebooted home base for Lee S. Parkinson — jump straight into my engineering portfolio, live web apps, Android &amp; Wear OS builds, and open-source themes.
+          Central command index for Lee S. Parkinson (<code>@leeprky</code>) — direct access to my engineering portfolio, live web apps, Android &amp; Wear OS builds, and system utilities.
         </p>
 
+        <div class="telemetry-grid" aria-label="Workspace specifications">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Discipline</span>
+            <span class="telemetry-value">EEE &amp; Software</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Active Modules</span>
+            <span class="telemetry-value">03 Featured / 09 Total</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Core Stack</span>
+            <span class="telemetry-value">Kotlin · JS · Python · CAD</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Deployment</span>
+            <span class="telemetry-value">GitHub Pages</span>
+          </div>
+        </div>
+
         <div class="toolbar">
-          <div class="filter-group" role="group" aria-label="Filter projects by category">
+          <div class="filter-group" role="group" aria-label="Filter modules by category">
             <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
             <button type="button" class="filter-btn" data-filter="featured" aria-pressed="false">Featured</button>
             <button type="button" class="filter-btn" data-filter="apps" aria-pressed="false">Apps</button>
             <button type="button" class="filter-btn" data-filter="themes" aria-pressed="false">Themes &amp; Tools</button>
           </div>
-          <p class="filter-status" data-filter-status aria-live="polite">Showing 9 projects (all projects)</p>
+          <p class="filter-status" data-filter-status aria-live="polite">SHOWING 09 / 09 MODULES · ALL</p>
         </div>
       </div>
     </section>
@@ -76,102 +99,122 @@
     <section class="dashboard-section" data-section-group="featured">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-meta">Primary apps &amp; active builds</p>
+          <h2 class="section-title">01 // Featured Modules</h2>
+          <p class="section-meta">PRIMARY BUILDS &amp; LAUNCH TARGETS</p>
         </div>
 
         <ul role="list" class="featured-grid">
-          <li class="project-card" data-accent="portfolio" data-category="featured">
-            <div class="card-top">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="18" height="14" x="3" y="5" rx="2"/>
-                  <path d="M8 21h8M12 19v2M7 10h4M7 14h10"/>
-                </svg>
-              </div>
-              <span class="status-pill">
-                <span class="status-pill-dot" aria-hidden="true"></span>
-                Rebuilding
+          <li class="module-card" data-accent="portfolio" data-category="featured">
+            <div class="module-header">
+              <span class="module-id">MOD-01 // ./portfolio/</span>
+              <span class="status-badge">
+                <span class="status-led" aria-hidden="true"></span>
+                STAGING
               </span>
             </div>
 
-            <div class="card-body">
-              <h3 class="card-title">Portfolio</h3>
+            <div class="module-body">
+              <div class="module-title-row">
+                <div class="module-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="14" x="3" y="5" rx="2"/>
+                    <path d="M8 21h8M12 19v2M7 10h4M7 14h10"/>
+                  </svg>
+                </div>
+                <h3 class="card-title">Portfolio</h3>
+              </div>
               <p class="card-desc">
-                Electrical &amp; Electronic Engineering portfolio — freshly wiped and staged with a clean starter canvas ready to build out.
+                Electrical &amp; Electronic Engineering portfolio — freshly wiped and structured as a clean technical canvas for hardware, CAD, and software case studies.
               </p>
-              <ul role="list" class="tag-list" aria-label="Portfolio technologies">
-                <li class="tag">Engineering</li>
-                <li class="tag">HTML / CSS</li>
-                <li class="tag">Starter</li>
-              </ul>
             </div>
 
-            <div class="card-actions">
+            <dl class="spec-list">
+              <dt>Type</dt>
+              <dd>Engineering Portfolio</dd>
+              <dt>Stack</dt>
+              <dd>HTML · CSS · ES Modules</dd>
+              <dt>Target</dt>
+              <dd>leeprky.github.io/portfolio</dd>
+            </dl>
+
+            <div class="module-actions">
               <a href="./portfolio/" class="btn btn-primary">Open Portfolio</a>
-              <a href="https://github.com/leeprky/leeprky.github.io" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Portfolio Repo</a>
+              <a href="https://github.com/leeprky/leeprky.github.io" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Portfolio Source</a>
             </div>
           </li>
 
-          <li class="project-card" data-accent="uno" data-category="featured apps">
-            <div class="card-top">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="12" height="17" x="3" y="4" rx="2" transform="rotate(-8 9 12.5)"/>
-                  <rect width="12" height="17" x="9" y="3" rx="2" transform="rotate(6 15 11.5)"/>
-                </svg>
-              </div>
-              <span class="status-pill">
-                <span class="status-pill-dot" aria-hidden="true"></span>
-                Live
+          <li class="module-card" data-accent="uno" data-category="featured apps">
+            <div class="module-header">
+              <span class="module-id">MOD-02 // /drunk-uno/</span>
+              <span class="status-badge">
+                <span class="status-led" aria-hidden="true"></span>
+                ONLINE
               </span>
             </div>
 
-            <div class="card-body">
-              <h3 class="card-title">Drunk Uno</h3>
+            <div class="module-body">
+              <div class="module-title-row">
+                <div class="module-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="12" height="17" x="3" y="4" rx="2" transform="rotate(-8 9 12.5)"/>
+                    <rect width="12" height="17" x="9" y="3" rx="2" transform="rotate(6 15 11.5)"/>
+                  </svg>
+                </div>
+                <h3 class="card-title">Drunk Uno</h3>
+              </div>
               <p class="card-desc">
-                The Ultimate Uno Drinking Game &amp; Live Party Scoreboard Web App built for fast mobile and tabletop sessions.
+                The Ultimate Uno Drinking Game &amp; Live Party Scoreboard Web App engineered for fast mobile and tabletop sessions.
               </p>
-              <ul role="list" class="tag-list" aria-label="Drunk Uno technologies">
-                <li class="tag">Web App</li>
-                <li class="tag">HTML / JS</li>
-                <li class="tag">GitHub Pages</li>
-              </ul>
             </div>
 
-            <div class="card-actions">
+            <dl class="spec-list">
+              <dt>Type</dt>
+              <dd>Interactive Web App</dd>
+              <dt>Stack</dt>
+              <dd>HTML · CSS · JavaScript</dd>
+              <dt>Target</dt>
+              <dd>leeprky.github.io/drunk-uno</dd>
+            </dl>
+
+            <div class="module-actions">
               <a href="https://leeprky.github.io/drunk-uno/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Launch Drunk Uno</a>
               <a href="https://github.com/leeprky/drunk-uno" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Drunk Uno Source</a>
             </div>
           </li>
 
-          <li class="project-card" data-accent="microfit" data-category="featured apps">
-            <div class="card-top">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M6.5 6.5h11v11h-11z" opacity="0"/>
-                  <path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 8H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2M6 12h12M8 6v12M16 6v12"/>
-                </svg>
-              </div>
-              <span class="status-pill">
-                <span class="status-pill-dot" aria-hidden="true"></span>
-                Live
+          <li class="module-card" data-accent="microfit" data-category="featured apps">
+            <div class="module-header">
+              <span class="module-id">MOD-03 // /MicroFit/</span>
+              <span class="status-badge">
+                <span class="status-led" aria-hidden="true"></span>
+                ONLINE
               </span>
             </div>
 
-            <div class="card-body">
-              <h3 class="card-title">MicroFit</h3>
+            <div class="module-body">
+              <div class="module-title-row">
+                <div class="module-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 8H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2M6 12h12M8 6v12M16 6v12"/>
+                  </svg>
+                </div>
+                <h3 class="card-title">MicroFit</h3>
+              </div>
               <p class="card-desc">
-                Material 3 Expressive strength, adaptive macro &amp; nutrition tracker engineered for Android and Wear OS.
+                Material 3 Expressive strength, adaptive macro &amp; nutrition tracker built natively for Android and Wear OS.
               </p>
-              <ul role="list" class="tag-list" aria-label="MicroFit technologies">
-                <li class="tag">Kotlin</li>
-                <li class="tag">Android</li>
-                <li class="tag">Wear OS</li>
-              </ul>
             </div>
 
-            <div class="card-actions">
+            <dl class="spec-list">
+              <dt>Type</dt>
+              <dd>Mobile &amp; Wearable App</dd>
+              <dt>Stack</dt>
+              <dd>Kotlin · Material 3 · Wear OS</dd>
+              <dt>Target</dt>
+              <dd>leeprky.github.io/MicroFit</dd>
+            </dl>
+
+            <div class="module-actions">
               <a href="https://leeprky.github.io/MicroFit/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open MicroFit</a>
               <a href="https://github.com/leeprky/MicroFit" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">MicroFit Source</a>
             </div>
@@ -183,57 +226,75 @@
     <section class="dashboard-section" data-section-group="more">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Themes, Dotfiles &amp; Tools</h2>
-          <p class="section-meta">Selected repositories on GitHub</p>
+          <h2 class="section-title">02 // Repository Registry</h2>
+          <p class="section-meta">DOTFILES · SHELL UTILITIES · CLIENT THEMES</p>
         </div>
 
-        <ul role="list" class="more-grid">
-          <li class="mini-card" data-category="themes">
-            <div class="mini-card-head">
-              <a href="https://github.com/leeprky/DarkShadowShell-ARM64" class="mini-card-link" target="_blank" rel="noopener noreferrer">DarkShadowShell-ARM64</a>
-              <span class="mini-lang">QML</span>
+        <ul role="list" class="registry-grid">
+          <li class="registry-card" data-category="themes">
+            <div class="registry-head">
+              <div class="registry-title-wrap">
+                <span class="registry-index">04</span>
+                <a href="https://github.com/leeprky/DarkShadowShell-ARM64" class="registry-link" target="_blank" rel="noopener noreferrer">DarkShadowShell-ARM64</a>
+              </div>
+              <span class="lang-chip">QML</span>
             </div>
-            <p class="mini-card-desc">DarkShadow's Shell Dotfiles for ARM64 architecture.</p>
+            <p class="registry-desc">Shell environment and desktop dotfiles tuned for ARM64 architecture.</p>
           </li>
 
-          <li class="mini-card" data-category="themes">
-            <div class="mini-card-head">
-              <a href="https://github.com/leeprky/HideOemUnlock" class="mini-card-link" target="_blank" rel="noopener noreferrer">HideOemUnlock</a>
-              <span class="mini-lang">Shell</span>
+          <li class="registry-card" data-category="themes">
+            <div class="registry-head">
+              <div class="registry-title-wrap">
+                <span class="registry-index">05</span>
+                <a href="https://github.com/leeprky/HideOemUnlock" class="registry-link" target="_blank" rel="noopener noreferrer">HideOemUnlock</a>
+              </div>
+              <span class="lang-chip">Shell</span>
             </div>
-            <p class="mini-card-desc">Lightweight Android shell utility repository.</p>
+            <p class="registry-desc">Lightweight Android shell utility script repository.</p>
           </li>
 
-          <li class="mini-card" data-category="themes">
-            <div class="mini-card-head">
-              <a href="https://github.com/leeprky/MaterialYouTheme" class="mini-card-link" target="_blank" rel="noopener noreferrer">MaterialYouTheme</a>
-              <span class="mini-lang">SCSS</span>
+          <li class="registry-card" data-category="themes">
+            <div class="registry-head">
+              <div class="registry-title-wrap">
+                <span class="registry-index">06</span>
+                <a href="https://github.com/leeprky/MaterialYouTheme" class="registry-link" target="_blank" rel="noopener noreferrer">MaterialYouTheme</a>
+              </div>
+              <span class="lang-chip">SCSS</span>
             </div>
-            <p class="mini-card-desc">An Android 12 Material You inspired theme.</p>
+            <p class="registry-desc">Android 12 Material You inspired dynamic theming layer.</p>
           </li>
 
-          <li class="mini-card" data-category="themes">
-            <div class="mini-card-head">
-              <a href="https://github.com/leeprky/WindowsXI" class="mini-card-link" target="_blank" rel="noopener noreferrer">WindowsXI</a>
-              <span class="mini-lang">CSS</span>
+          <li class="registry-card" data-category="themes">
+            <div class="registry-head">
+              <div class="registry-title-wrap">
+                <span class="registry-index">07</span>
+                <a href="https://github.com/leeprky/WindowsXI" class="registry-link" target="_blank" rel="noopener noreferrer">WindowsXI</a>
+              </div>
+              <span class="lang-chip">CSS</span>
             </div>
-            <p class="mini-card-desc">Windows 11 inspired theme with rounded geometry and light/dark modes.</p>
+            <p class="registry-desc">Windows 11 inspired stylesheet with light and dark theme variations.</p>
           </li>
 
-          <li class="mini-card" data-category="themes">
-            <div class="mini-card-head">
-              <a href="https://github.com/leeprky/Vintage" class="mini-card-link" target="_blank" rel="noopener noreferrer">Vintage</a>
-              <span class="mini-lang">CSS</span>
+          <li class="registry-card" data-category="themes">
+            <div class="registry-head">
+              <div class="registry-title-wrap">
+                <span class="registry-index">08</span>
+                <a href="https://github.com/leeprky/Vintage" class="registry-link" target="_blank" rel="noopener noreferrer">Vintage</a>
+              </div>
+              <span class="lang-chip">CSS</span>
             </div>
-            <p class="mini-card-desc">Rustic vintage theme collaboration blending WindowsXI and MaterialYou.</p>
+            <p class="registry-desc">Rustic theme collaboration merging WindowsXI and MaterialYou systems.</p>
           </li>
 
-          <li class="mini-card" data-category="themes">
-            <div class="mini-card-head">
-              <a href="https://github.com/leeprky/Lode" class="mini-card-link" target="_blank" rel="noopener noreferrer">Lode</a>
-              <span class="mini-lang">CSS</span>
+          <li class="registry-card" data-category="themes">
+            <div class="registry-head">
+              <div class="registry-title-wrap">
+                <span class="registry-index">09</span>
+                <a href="https://github.com/leeprky/Lode" class="registry-link" target="_blank" rel="noopener noreferrer">Lode</a>
+              </div>
+              <span class="lang-chip">CSS</span>
             </div>
-            <p class="mini-card-desc">Easy-to-customize bubbly Discord theme built for flexible styling.</p>
+            <p class="registry-desc">Customizable modular Discord theme built for flexible client overrides.</p>
           </li>
         </ul>
       </div>
@@ -242,10 +303,10 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Lee S. Parkinson · Rebooted dashboard on GitHub Pages</p>
+      <p>LEE S. PARKINSON // ENGINEERING &amp; SOFTWARE WORKBENCH</p>
       <div class="footer-links">
-        <a href="./portfolio/">Starter Portfolio</a>
-        <a href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer">@leeprky on GitHub</a>
+        <a href="./portfolio/">~/portfolio</a>
+        <a href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer">github.com/leeprky</a>
       </div>
     </div>
   </footer>
