@@ -4,136 +4,228 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio — Lee S. Parkinson</title>
-  <meta name="description" content="Engineering & software portfolio specification for Lee S. Parkinson (@leeprky).">
+  <meta name="description" content="Cyanotype Atlas portfolio folio for Lee S. Parkinson (@leeprky): Engineering profile, MicroFit, Drunk Uno, and Embedded, CAD & Linux ARM64 tooling.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
-      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
     } catch {}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/styles.css">
-  <script type="module" src="../js/main.js"></script>
+  <link rel="stylesheet" href="../css/cyanotype.css">
+  <script type="module" src="../js/cyanotype.js"></script>
 </head>
 <body>
-  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+  <a href="#specimen-title" class="visually-hidden">Skip to specimen plate</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-group">
-        <a href="../" class="brand">
-          <img src="../favicon.svg" alt="" class="brand-mark" width="26" height="26">
-          <span>LP // leeprky.github.io</span>
-        </a>
-        <span class="route-tag">~/portfolio</span>
+      <div class="header-left">
+        <a href="../" class="back-link">&larr; Return to Dashboard</a>
+        <span class="route-marker">~/portfolio</span>
       </div>
 
-      <nav class="header-nav" aria-label="Primary">
-        <a href="../" class="nav-link">~/dashboard</a>
+      <nav class="header-nav" aria-label="Portfolio navigation">
         <a href="https://github.com/leeprky" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button type="button" class="theme-toggle" data-theme-toggle>
-          <span class="theme-option theme-option-light">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-            </svg>
-            <span class="visually-hidden">Switch to light theme</span>
-          </span>
-          <span class="theme-option theme-option-dark">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
-            <span class="visually-hidden">Switch to dark theme</span>
-          </span>
+        <button type="button" class="scheme-toggle" data-scheme-toggle aria-pressed="false">
+          <span class="scheme-swatch" aria-hidden="true"></span>
+          <span data-scheme-label>Light / Dark</span>
         </button>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="subpage-hero">
-      <div class="container">
-        <nav aria-label="Breadcrumb">
-          <a href="../" class="back-link">
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 18-6-6 6-6"/>
-            </svg>
-            Return to Dashboard
-          </a>
-        </nav>
+    <section class="plate-sheet" aria-labelledby="specimen-title">
+      <div class="container sheet-grid">
+        <figure class="contact-print-frame">
+          <div class="print-viewport" data-print-viewport data-view-mode="whole" style="--crop-origin-x: 56%; --crop-origin-y: 38%;">
+            <svg class="contact-print-svg" viewBox="0 0 600 560" role="img" aria-labelledby="print-svg-title" data-print-svg>
+              <title id="print-svg-title">Cyanotype digital contact study for Plate 01: Lee S. Parkinson</title>
+              <!-- Plate 01: Botanical-Circuit & Oscilloscope Axis -->
+              <path d="M84 516 C126 436, 174 352, 238 278 C296 212, 372 152, 468 94 C502 74, 532 58, 560 44" fill="none" stroke="#f3f1de" stroke-width="7" stroke-linecap="square" opacity="0.88"/>
+              <path d="M84 516 C126 436, 174 352, 238 278 C296 212, 372 152, 468 94" fill="none" stroke="#a5d2e1" stroke-width="14" stroke-linecap="round" opacity="0.62"/>
+              <path d="M156 382 C136 306, 114 242, 86 178 C78 158, 70 138, 64 118" fill="none" stroke="#f3f1de" stroke-width="3.5" stroke-linecap="square" opacity="0.82"/>
+              <path d="M204 318 C276 326, 354 334, 440 326 C482 322, 518 308, 552 292" fill="none" stroke="#f3f1de" stroke-width="3.5" stroke-linecap="square" opacity="0.80"/>
+              <path d="M262 248 C236 176, 218 118, 210 56" fill="none" stroke="#a5d2e1" stroke-width="3" stroke-linecap="square" opacity="0.78"/>
+              <path d="M332 186 C392 206, 452 218, 524 210" fill="none" stroke="#f3f1de" stroke-width="3" stroke-linecap="square" opacity="0.74"/>
+              <path d="M396 138 C374 96, 364 64, 360 28" fill="none" stroke="#a5d2e1" stroke-width="2.5" stroke-linecap="square" opacity="0.84"/>
+              <path d="M126 436 C204 452, 286 458, 374 442 C418 434, 458 418, 496 398" fill="none" stroke="#f3f1de" stroke-width="3" stroke-linecap="square" opacity="0.76"/>
 
-        <p class="eyebrow">
-          <span class="eyebrow-led" aria-hidden="true"></span>
-          SPEC // MOD-01 · PORTFOLIO CANVAS
-        </p>
-        <h1 id="content" tabindex="-1">Lee S. Parkinson</h1>
-        <p class="hero-lead">
-          Electrical &amp; Electronic Engineering student and software developer. Clean technical baseline ready for hardware architecture notes, CAD projects, and software case studies.
-        </p>
+              <!-- Translucent cyanotype blades & capacitor/trace silhouettes -->
+              <path d="M86 178 C52 164, 34 138, 42 108 C66 118, 80 142, 86 178 Z" fill="#f3f1de" opacity="0.72"/>
+              <path d="M118 268 C74 262, 50 232, 60 198 C90 210, 112 234, 118 268 Z" fill="#a5d2e1" opacity="0.68"/>
+              <path d="M150 338 C194 308, 222 266, 204 226 C172 250, 148 292, 150 338 Z" fill="#f3f1de" opacity="0.64"/>
+              <path d="M210 56 C188 78, 184 106, 204 128 C224 108, 226 80, 210 56 Z" fill="#f3f1de" opacity="0.76"/>
+              <path d="M238 158 C268 124, 300 106, 330 112 C316 146, 284 164, 238 158 Z" fill="#a5d2e1" opacity="0.70"/>
+              <path d="M360 28 C338 52, 340 78, 360 94 C380 76, 380 48, 360 28 Z" fill="#f3f1de" opacity="0.72"/>
+              <path d="M468 94 C472 56, 498 36, 534 40 C524 74, 500 94, 468 94 Z" fill="#f3f1de" opacity="0.86"/>
+              <path d="M468 94 C506 108, 542 108, 574 88 C548 66, 508 68, 468 94 Z" fill="#a5d2e1" opacity="0.68"/>
+              <path d="M332 186 C374 156, 422 146, 458 164 C422 190, 376 196, 332 186 Z" fill="#f3f1de" opacity="0.62"/>
+              <path d="M446 212 C484 188, 528 182, 562 202 C526 224, 480 228, 446 212 Z" fill="#a5d2e1" opacity="0.74"/>
+              <path d="M342 326 C382 288, 434 276, 478 294 C438 328, 386 340, 342 326 Z" fill="#f3f1de" opacity="0.66"/>
+              <path d="M480 318 C516 288, 556 278, 588 290 C556 318, 518 328, 480 318 Z" fill="#f3f1de" opacity="0.82"/>
+              <path d="M254 446 C294 408, 348 396, 396 412 C354 448, 300 458, 254 446 Z" fill="#a5d2e1" opacity="0.64"/>
+              <path d="M408 428 C448 396, 494 384, 534 396 C498 428, 452 440, 408 428 Z" fill="#f3f1de" opacity="0.78"/>
+
+              <!-- Square contact pads & oscilloscope waveform channel -->
+              <rect x="294" y="138" width="52" height="52" fill="none" stroke="#f3f1de" stroke-width="2" opacity="0.72"/>
+              <rect x="306" y="150" width="28" height="28" fill="#a5d2e1" opacity="0.62"/>
+              <polyline points="68,486 112,486 126,458 140,510 156,472 170,486 226,486" fill="none" stroke="#a5d2e1" stroke-width="2" opacity="0.78"/>
+              <rect x="78" y="510" width="12" height="12" fill="#f3f1de" opacity="0.90"/>
+              <rect x="232" y="272" width="10" height="10" fill="#f3f1de" opacity="0.88"/>
+              <rect x="462" y="88" width="12" height="12" fill="#f3f1de" opacity="0.90"/>
+              <circle cx="560" cy="44" r="4.5" fill="#f3f1de" opacity="0.88"/>
+              <circle cx="210" cy="56" r="4" fill="#f3f1de" opacity="0.84"/>
+              <circle cx="552" cy="292" r="4.5" fill="#f3f1de" opacity="0.86"/>
+              <circle cx="496" cy="398" r="4" fill="#a5d2e1" opacity="0.86"/>
+            </svg>
+          </div>
+
+          <figcaption class="print-caption">
+            <div class="print-caption-meta">
+              <span class="print-caption-label" data-print-code>DIGITAL CONTACT STUDY 01 · WHOLE FIELD</span>
+              <span class="print-caption-note" data-print-caption>Botanical-circuit trace photogram — layered paper &amp; wash negatives over Prussian blue.</span>
+            </div>
+            <button type="button" class="detail-toggle" data-detail-toggle aria-pressed="false">Whole / Detail</button>
+          </figcaption>
+        </figure>
+
+        <div class="specimen-label">
+          <div class="specimen-meta-bar">
+            <span data-plate-number>PLATE 01 / 04</span>
+            <span data-plate-group>EEE &amp; SOFTWARE</span>
+          </div>
+
+          <div>
+            <h1 id="specimen-title" class="specimen-title" data-plate-title tabindex="-1">Lee S. Parkinson</h1>
+          </div>
+          <p class="specimen-subtitle" data-plate-subtitle>Electrical &amp; Electronic Engineering &amp; Software Profile</p>
+
+          <p class="specimen-observation" data-plate-observation>
+            Electrical &amp; Electronic Engineering student and software developer uniting circuit fundamentals, SolidWorks CAD, native Android and Wear OS apps, and minimalist web systems.
+          </p>
+
+          <dl class="specimen-specs" data-plate-specs>
+            <dt>Discipline</dt>
+            <dd>EEE · Embedded · Software</dd>
+            <dt>Stack</dt>
+            <dd>Kotlin, JavaScript, Python, QML, Shell, SolidWorks</dd>
+            <dt>Scope</dt>
+            <dd>Hardware prototyping, CAD studies, mobile &amp; web interfaces</dd>
+          </dl>
+
+          <div class="specimen-links" data-plate-links>
+            <a href="https://github.com/leeprky" class="specimen-ext-link" target="_blank" rel="noopener noreferrer">github.com/leeprky</a>
+            <a href="https://github.com/leeprky/leeprky.github.io" class="specimen-ext-link" target="_blank" rel="noopener noreferrer">Site Source</a>
+          </div>
+
+          <div class="plate-turn-controls" role="group" aria-label="Plate Turn">
+            <button type="button" class="plate-btn plate-btn-prev" data-plate-prev>Previous</button>
+            <button type="button" class="plate-btn plate-btn-next" data-plate-next>Next</button>
+          </div>
+
+          <p class="visually-hidden" data-plate-announcement aria-live="polite" aria-atomic="true"></p>
+        </div>
       </div>
     </section>
 
-    <section class="dashboard-section">
-      <div class="container portfolio-grid">
-        <article class="spec-panel">
-          <div class="spec-panel-head">01 // Profile</div>
-          <div class="spec-panel-body">
-            <h2>Engineering &amp; Software</h2>
-            <p>
-              Combining Electrical &amp; Electronic Engineering fundamentals with native mobile, wearable, and web software engineering.
-            </p>
-            <p>
-              Legacy site markup was removed to keep this portfolio modular, readable, and easy to extend with dedicated project writeups.
-            </p>
-          </div>
-        </article>
+    <section class="register-section" aria-labelledby="register-heading">
+      <div class="container">
+        <div class="register-header">
+          <h2 id="register-heading" class="register-heading">Specimen Register</h2>
+          <p class="register-meta">PLATES 01–04 · COTTON PAPER INDEX</p>
+        </div>
 
-        <article class="spec-panel">
-          <div class="spec-panel-head">02 // Focus Areas</div>
-          <div class="spec-panel-body">
-            <h2>Core Capabilities</h2>
-            <ul class="plain-list">
-              <li>Electrical &amp; Electronic Engineering systems and SolidWorks CAD</li>
-              <li>Android &amp; Wear OS apps (Kotlin, Jetpack Compose, Material 3)</li>
-              <li>Modern web interfaces (semantic HTML, layered CSS, ES modules)</li>
-              <li>Linux desktop customization &amp; ARM64 shell tooling</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="spec-panel">
-          <div class="spec-panel-head">03 // Toolchain &amp; Environment</div>
-          <div class="spec-panel-body">
-            <h2>Stack Overview</h2>
-            <ul class="plain-list">
-              <li>Languages: Kotlin, JavaScript, Python, SCSS/CSS, Shell, QML</li>
-              <li>Platforms: Android, Wear OS, Web, Linux (Wayland / KDE)</li>
-              <li>Engineering: Circuit analysis, embedded prototyping, CAD</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="spec-panel">
-          <div class="spec-panel-head">04 // Links &amp; Navigation</div>
-          <div class="spec-panel-body">
-            <h2>Workspace Endpoints</h2>
-            <p>Jump back to the central project workbench or inspect the source repository on GitHub.</p>
-            <div class="spec-panel-actions">
-              <a href="../" class="btn btn-primary">Open Dashboard</a>
-              <a href="https://github.com/leeprky/leeprky.github.io" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Site Repository</a>
+        <div class="lookup-bar">
+          <div class="lookup-field">
+            <label for="index-lookup" class="lookup-label">Index Lookup</label>
+            <div class="lookup-input-row">
+              <input
+                id="index-lookup"
+                class="lookup-input"
+                type="search"
+                data-lookup-input
+                placeholder="Search title, stack, discipline, or plate number…"
+                autocomplete="off"
+              >
+              <button type="button" class="lookup-clear" data-lookup-clear disabled>Clear</button>
             </div>
           </div>
-        </article>
+          <p class="lookup-count" data-lookup-count aria-live="polite">4 of 4 plates</p>
+        </div>
+
+        <ol role="list" class="register-list" data-register-list>
+          <li class="register-item" data-plate-id="01">
+            <button type="button" class="register-row-btn" data-plate-select="01" aria-current="true">
+              <span class="register-marker" aria-hidden="true"></span>
+              <span class="register-plate-num">01</span>
+              <span class="register-row-main">
+                <span class="register-row-title">Lee S. Parkinson</span>
+                <span class="register-row-summary">Electrical &amp; Electronic Engineering &amp; Software Profile</span>
+              </span>
+              <span class="register-row-group">EEE &amp; SOFTWARE</span>
+            </button>
+          </li>
+
+          <li class="register-item" data-plate-id="02">
+            <button type="button" class="register-row-btn" data-plate-select="02" aria-current="false">
+              <span class="register-marker" aria-hidden="true"></span>
+              <span class="register-plate-num">02</span>
+              <span class="register-row-main">
+                <span class="register-row-title">MicroFit</span>
+                <span class="register-row-summary">Material 3 Expressive Android + Wear OS Tracker</span>
+              </span>
+              <span class="register-row-group">MOBILE &amp; WEAR OS</span>
+            </button>
+          </li>
+
+          <li class="register-item" data-plate-id="03">
+            <button type="button" class="register-row-btn" data-plate-select="03" aria-current="false">
+              <span class="register-marker" aria-hidden="true"></span>
+              <span class="register-plate-num">03</span>
+              <span class="register-row-main">
+                <span class="register-row-title">Drunk Uno</span>
+                <span class="register-row-summary">Live Party Scoreboard Web App</span>
+              </span>
+              <span class="register-row-group">WEB APPLICATION</span>
+            </button>
+          </li>
+
+          <li class="register-item" data-plate-id="04">
+            <button type="button" class="register-row-btn" data-plate-select="04" aria-current="false">
+              <span class="register-marker" aria-hidden="true"></span>
+              <span class="register-plate-num">04</span>
+              <span class="register-row-main">
+                <span class="register-row-title">Embedded, CAD &amp; Linux ARM64 Tooling</span>
+                <span class="register-row-summary">DarkShadowShell-ARM64, HideOemUnlock, SolidWorks</span>
+              </span>
+              <span class="register-row-group">SYSTEMS &amp; CAD</span>
+            </button>
+          </li>
+        </ol>
+
+        <div class="register-empty" data-register-empty hidden>
+          <p class="register-empty-text" data-register-empty-text>No specimen plates match your lookup.</p>
+          <button type="button" class="lookup-clear" data-lookup-reset>Reset lookup</button>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>LEE S. PARKINSON // STARTER PORTFOLIO</p>
+      <div class="footer-colophon">
+        <p class="footer-title">LEE S. PARKINSON // CYANOTYPE ATLAS FOLIO</p>
+        <p class="footer-note">
+          All specimen plates are original digital contact studies inspired by Anna Atkins’s
+          <em>Porphyra laciniata</em> (ca. 1853,
+          <a href="https://www.metmuseum.org/art/collection/search/291634" target="_blank" rel="noopener noreferrer">The Metropolitan Museum of Art</a>).
+        </p>
+      </div>
       <div class="footer-links">
         <a href="../">~/dashboard</a>
         <a href="https://github.com/leeprky" target="_blank" rel="noopener noreferrer">github.com/leeprky</a>
