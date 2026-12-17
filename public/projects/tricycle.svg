@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" fill="none">
+  <rect width="1024" height="768" fill="#111213"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 128H1024M0 256H1024M0 384H1024M0 512H1024M0 640H1024M128 0V768M256 0V768M384 0V768M512 0V768M640 0V768M768 0V768M896 0V768"/>
+  </g>
+  <path d="M140 580 L840 310" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="330" cy="400" r="108" stroke="#fafafa" stroke-width="3" stroke-dasharray="16 10"/>
+  <circle cx="330" cy="400" r="34" stroke="#fafafa" stroke-width="2.5"/>
+  <circle cx="494" cy="364" r="64" stroke="#d4d4d4" stroke-width="2.5" stroke-dasharray="10 7"/>
+  <circle cx="628" cy="316" r="96" stroke="#fafafa" stroke-width="3"/>
+  <circle cx="628" cy="316" r="46" stroke="#a3a3a3" stroke-width="2"/>
+  <path d="M330 400 L628 316 L494 364" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="116" y="132" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="20" letter-spacing="3">CAD // PROTOTYPE 256:1 COMPOUND GEAR TRAIN</text>
+  <text x="116" y="672" fill="#e5e5e5" font-family="ui-monospace, monospace" font-size="18" letter-spacing="2">MOTORISED INCLINE-CLIMBING TRICYCLE · SOLIDWORKS &amp; WIRING</text>
+</svg>

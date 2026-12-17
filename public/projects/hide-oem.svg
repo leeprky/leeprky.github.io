@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" fill="none">
+  <rect width="1024" height="768" fill="#101113"/>
+  <rect x="120" y="120" width="784" height="528" rx="24" fill="#17191c" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <text x="168" y="210" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="20" letter-spacing="2">ANDROID SHELL UTILITY</text>
+  <text x="168" y="286" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="600">HideOemUnlock</text>
+  <rect x="168" y="344" width="688" height="216" rx="16" fill="#0f1012" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="200" y="406" fill="#d4d4d8" font-family="ui-monospace, monospace" font-size="22"># shell tooling &amp; system state helper</text>
+  <text x="200" y="458" fill="#737373" font-family="ui-monospace, monospace" font-size="20">github.com/leeprky/HideOemUnlock</text>
+</svg>

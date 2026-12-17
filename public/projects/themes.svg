@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 768" fill="none">
+  <rect width="1024" height="768" fill="#121316"/>
+  <rect x="96" y="96" width="832" height="576" rx="24" fill="#17191e" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="128" y="132" width="68" height="504" rx="16" fill="#111215"/>
+  <circle cx="162" cy="180" r="18" fill="#f5f5f5"/>
+  <circle cx="162" cy="236" r="18" fill="#2e3138"/>
+  <circle cx="162" cy="292" r="18" fill="#2e3138"/>
+  <rect x="216" y="132" width="210" height="504" rx="16" fill="#141519"/>
+  <rect x="238" y="168" width="166" height="24" rx="6" fill="#2a2d34"/>
+  <rect x="238" y="216" width="136" height="16" rx="6" fill="#23262c"/>
+  <rect x="238" y="252" width="152" height="16" rx="6" fill="#23262c"/>
+  <rect x="446" y="132" width="446" height="504" rx="16" fill="#111215" stroke="#ffffff" stroke-opacity="0.08"/>
+  <text x="478" y="196" fill="#fafafa" font-family="ui-monospace, monospace" font-size="22">SCSS // MODULAR UI THEMES</text>
+  <text x="478" y="246" fill="#a3a3a3" font-family="ui-monospace, monospace" font-size="18">MaterialYouTheme · WindowsXI · Vintage · Lode</text>
+  <rect x="478" y="294" width="382" height="96" rx="14" fill="#1a1c21" stroke="#ffffff" stroke-opacity="0.1"/>
+  <rect x="478" y="414" width="382" height="182" rx="14" fill="#1a1c21" stroke="#ffffff" stroke-opacity="0.1"/>
+</svg>

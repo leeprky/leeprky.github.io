@@ -1,28 +1,24 @@
 # leeprky.github.io
 
-Central **Project Dashboard** for Lee S. Parkinson (`@leeprky`), rebuilt from scratch as a clean static site for GitHub Pages.
+Personal engineering & software portfolio for **Lee S. Parkinson (`@leeprky`)**, built on [DavidHDev/rbp-portfolio](https://github.com/DavidHDev/rbp-portfolio) (Next.js 16, TypeScript, Tailwind CSS v4, WebGL flow shaders, Motion, Lenis smooth scroll, and Matter.js) and exported statically to GitHub Pages.
 
-## Featured Projects
+## Routes
 
-- **Portfolio** (`./portfolio/`) — Clean starter canvas for Electrical & Electronic Engineering and software work.
-- **Drunk Uno** (`https://leeprky.github.io/drunk-uno/`) — The Ultimate Uno Drinking Game & Live Party Scoreboard Web App ([source](https://github.com/leeprky/drunk-uno)).
-- **MicroFit** (`https://leeprky.github.io/MicroFit/`) — Material 3 Expressive strength, adaptive macro & nutrition tracker for Android + Wear OS ([source](https://github.com/leeprky/MicroFit)).
+- `/` — Home: Hero with WebGL morphing engineering monogram/gear-train plate, selected builds (**MicroFit**, **Drunk Uno**, **256:1 Incline-Climbing Tricycle**, **UI & SCSS Themes**), and shader-backed contact card.
+- `/projects/` — Full showcase of hardware, Android/Wear OS, web, and Linux/Wayland repositories.
+- `/about/` — Full CV background: interactive Matter.js engineering/software stack, expandable work experience timeline, education & courses, skills, awards, and certificates.
 
-## Structure
+## Development & Static Export
 
-- `index.html` — Project dashboard & launcher
-- `portfolio/index.html` — Starter portfolio subpage
-- `css/styles.css` — Modern layered CSS with `light-dark()` color scheme tokens
-- `js/main.js` — Theme override toggle and category filter controls
-- `favicon.svg` — Site icon
-- `.nojekyll` — Direct static serving on GitHub Pages
-
-## Local Preview
-
-Serve the repository root with any static HTTP server:
-
-```sh
-python3 -m http.server 8080
+```bash
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8080/`.
+To generate the static export in `./out`:
+
+```bash
+npm run build
+```
+
+Pushes to `main` build `./out` and deploy to `https://leeprky.github.io/` via `.github/workflows/deploy.yml`.
